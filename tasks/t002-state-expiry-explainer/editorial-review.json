@@ -1,0 +1,29 @@
+{
+  "task_id": "t002-state-expiry-explainer",
+  "verdict": "accept",
+  "summary": "Clear trade-offs, clean Meridian terminology, passes lint (431/650w); two optional craft notes.",
+  "issues": [
+    {
+      "severity": "minor",
+      "dimension": "clarity",
+      "needs_research": false,
+      "location": "Paragraph 1",
+      "finding": "400 writes/sec -> 180 GB/year assumes a specific average entry size; naming that assumption in a brief parenthetical would make the math immediately auditable.",
+      "evidence": "Consider a Meridian full node sustaining 400 state writes per second... adding roughly 180 GB of live data per year.",
+      "suggested_change": "Add a brief parenthetical such as '(assuming ~15 bytes of net trie growth per write after compaction)' if the exact benchmark is settled.",
+      "quote": "adding roughly 180 GB of live data per year."
+    },
+    {
+      "severity": "minor",
+      "dimension": "craft",
+      "needs_research": false,
+      "location": "Where the complexity moves — item 2",
+      "finding": "'transparently' is mild infrastructure jargon; 'automatically' is plainer and stronger.",
+      "evidence": "Wallets and RPC gateways must detect expired slots transparently and attach resurrection witnesses before broadcast.",
+      "suggested_change": "Swap 'transparently' for 'automatically'.",
+      "quote": "Wallets and RPC gateways must detect expired slots transparently and attach resurrection witnesses before broadcast."
+    }
+  ],
+  "verification_notes": "Checked draft-v2 against Vera's research memo and projects/example-protocol/glossary.md: uses 'state expiry' (never 'state rent'), zero mentions of retired codename 'Project Lattice', stateless clients and witness resurrection both carry one-line glosses, pre-flight lint PASS (431 / 650 words, 0 errors).",
+  "outstanding_questions": []
+}

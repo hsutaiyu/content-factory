@@ -1,0 +1,17 @@
+# Local runtime logs and generated prompt builds
+events.jsonl
+tasks/*/runs/
+tasks/*/.archived
+
+# Personal author profile and raw writing samples (keep local if desired)
+constitution/author-profile.md
+corpus/*
+!corpus/README.md
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
+.vscode/
+.idea/

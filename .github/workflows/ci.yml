@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile all Python scripts
+        run: python -m py_compile scripts/*.py tests/*.py
+
+      - name: Run stdlib unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check Copy Desk JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re, subprocess, tempfile
+          from pathlib import Path
+          html = Path("dashboard/index.html").read_text(encoding="utf-8")
+          m = re.search(r"<script>([\s\S]*?)</script>", html)
+          assert m, "missing <script> block"
+          with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tf:
+              tf.write(m.group(1))
+              js_path = tf.name
+          subprocess.run(["node", "--check", js_path], check=True)
+          Path(js_path).unlink()
+          PY

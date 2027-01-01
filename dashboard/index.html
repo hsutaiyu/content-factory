@@ -1,0 +1,3375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#181a1b" id="themeColor">
+<title>Copy Desk</title>
+<meta name="application-name" content="Copy Desk">
+<link rel="icon" type="image/svg+xml" href="/icon.svg" id="faviconLink">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+/* ---------- Theme 1: Gruvbox Dark (default) ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #181a1b;
+  --bg-soft: #222425;
+  --bg-raise: #2c2f30;
+  --bg-hover: #35383a;
+  --line: #323537;
+  --line-strong: #4c5053;
+  --fg: #f6eedc;
+  --fg-soft: #dfd4be;
+  --faint: #b6aa94;
+
+  --attn: #fabd2f;
+  --attn-fill: #fabd2f;
+  --attn-on: #181a1b;
+  --pass: #8ec07c;
+  --pass-fill: #8ec07c;
+  --pass-on: #181a1b;
+  --fail: #fd6a55;
+  --fail-fill: #fb4934;
+  --fail-on: #181a1b;
+  --progress: #83a598;
+  --quiet: #bdae93;
+
+  --tint-coordinator: #d3869b;
+  --tint-researcher: #83a598;
+  --tint-writer: #b8bb26;
+  --tint-editor: #fe8019;
+
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+  --read: "Iowan Old Style", "New York", Charter, "Source Serif Pro", Georgia, serif;
+
+  --r-chip: 3px;
+  --r-panel: 6px;
+  --r-pill: 999px;
+}
+
+/* ---------- Theme 2: Nordic Dusk (soft low-fatigue dark) ---------- */
+html[data-theme="dusk"] {
+  color-scheme: dark;
+  --bg: #15181e;
+  --bg-soft: #1d2129;
+  --bg-raise: #262b35;
+  --bg-hover: #2f3642;
+  --line: #2d333f;
+  --line-strong: #444d5e;
+  --fg: #ebe8e2;
+  --fg-soft: #cbc8c1;
+  --faint: #9aa2b1;
+
+  --attn: #ebb956;
+  --attn-fill: #ebb956;
+  --attn-on: #15181e;
+  --pass: #7ec49b;
+  --pass-fill: #7ec49b;
+  --pass-on: #15181e;
+  --fail: #eb7a72;
+  --fail-fill: #e0645c;
+  --fail-on: #15181e;
+  --progress: #80a9d8;
+  --quiet: #9aa2b1;
+
+  --tint-coordinator: #c994d6;
+  --tint-researcher: #80a9d8;
+  --tint-writer: #9ec47e;
+  --tint-editor: #e6a06c;
+}
+
+/* ---------- Theme 3: Riso Light (warm letterpress cream) ---------- */
+html[data-theme="riso"] {
+  color-scheme: light;
+  --bg: #f6ebd4;
+  --bg-soft: #fffbf2;
+  --bg-raise: #efe2c4;
+  --bg-hover: #e7d8b6;
+  --line: #e2d3b2;
+  --line-strong: #cbb88e;
+  --fg: #1d150e;
+  --fg-soft: #433425;
+  --faint: #685542;
+
+  --attn: #8c6200;
+  --attn-fill: #f2c14e;
+  --attn-on: #1d150e;
+  --pass: #0f7b77;
+  --pass-fill: #0f7b77;
+  --pass-on: #fffbf2;
+  --fail: #c2431f;
+  --fail-fill: #c2431f;
+  --fail-on: #fffbf2;
+  --progress: #2f5ab8;
+  --quiet: #7a6551;
+
+  --tint-coordinator: #c2296b;
+  --tint-researcher: #2f5ab8;
+  --tint-writer: #62790f;
+  --tint-editor: #a8500e;
+}
+
+/* ---------- Theme 4: Warm Paper (calm editorial alabaster) ---------- */
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f2f0ea;
+  --bg-soft: #fbfaf7;
+  --bg-raise: #eae6dd;
+  --bg-hover: #e2ddd2;
+  --line: #ded9ce;
+  --line-strong: #c5bfb2;
+  --fg: #212428;
+  --fg-soft: #484d54;
+  --faint: #69707a;
+
+  --attn: #8f5f06;
+  --attn-fill: #ecc054;
+  --attn-on: #212428;
+  --pass: #257357;
+  --pass-fill: #257357;
+  --pass-on: #fbfaf7;
+  --fail: #b84233;
+  --fail-fill: #b84233;
+  --fail-on: #fbfaf7;
+  --progress: #315da3;
+  --quiet: #69707a;
+
+  --tint-coordinator: #9e437f;
+  --tint-researcher: #315da3;
+  --tint-writer: #4c732d;
+  --tint-editor: #a65722;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 var(--sans);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; padding: 0; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+:focus-visible { outline: 2px solid var(--progress); outline-offset: 2px; }
+.sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Actor glyph tinting */
+.a-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--fg); }
+.a-ico svg { width: 100%; height: 100%; display: block; }
+.a-ico[data-actor="coordinator"] { color: color-mix(in srgb, var(--tint-coordinator) 70%, var(--fg)); }
+.a-ico[data-actor="researcher"] { color: color-mix(in srgb, var(--tint-researcher) 70%, var(--fg)); }
+.a-ico[data-actor="writer"] { color: color-mix(in srgb, var(--tint-writer) 70%, var(--fg)); }
+.a-ico[data-actor="editor"] { color: color-mix(in srgb, var(--tint-editor) 70%, var(--fg)); }
+.a-name-author { font-weight: 700; }
+
+/* ---------- Masthead (48px, single row) ---------- */
+.masthead {
+  flex: 0 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+  position: relative;
+  z-index: 25;
+}
+.brand {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 0;
+  color: var(--fg);
+}
+.presence { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.presence-glyphs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  background: var(--bg);
+  border-radius: var(--r-pill);
+}
+.p-actor {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.p-actor .a-ico { width: 15px; height: 15px; }
+.p-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--quiet);
+  border: 1px solid var(--bg);
+}
+.p-actor.running .p-dot { background: var(--progress); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.85); } }
+.live-activity {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--progress);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.live-activity .timer { font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+.mast-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.needs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--attn-fill);
+  color: var(--attn-on);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.needs-pill:hover { filter: brightness(1.05); }
+.needs-pill[hidden] { display: none; }
+.needs-pill .ndot { width: 7px; height: 7px; border-radius: 50%; background: var(--attn-on); }
+
+.trust-meter {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--quiet);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.wire-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--line-strong);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--bg);
+}
+.wire-toggle:hover { border-color: var(--progress); background: var(--bg-raise); }
+.wire-toggle .wt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--attn-fill);
+  color: var(--attn-on);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+.wire-toggle .wt-badge[hidden] { display: none; }
+.wire-toggle .wt-badge.quiet { background: var(--bg-raise); color: var(--fg-soft); }
+
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.live-dot .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pass); }
+.live-dot.down { color: var(--fail); }
+.live-dot.down .dot { background: var(--fail); }
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg);
+  background: var(--bg);
+}
+.icon-btn:hover { border-color: var(--progress); background: var(--bg-raise); }
+
+/* Theme picker popover */
+.theme-wrap { position: relative; }
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 214px;
+  background: var(--bg-raise);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-panel);
+  padding: 5px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+  z-index: 40;
+}
+.theme-menu[hidden] { display: none; }
+.theme-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: var(--r-chip);
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--fg);
+}
+.theme-opt:hover { background: var(--bg-hover); }
+.theme-opt[aria-checked="true"] { font-weight: 700; background: var(--bg-soft); }
+.theme-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+.theme-opt .t-check { margin-left: auto; color: var(--pass); font-weight: 700; font-size: 13px; }
+
+/* ---------- Mobile switcher ---------- */
+.mobile-switcher {
+  display: none;
+  padding: 8px 12px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+.mobile-switcher select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--fg);
+  font: 600 14px/1.3 var(--sans);
+}
+
+/* ---------- Workspace grid ---------- */
+.workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr) 372px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Focus mode: hides queue, centres draft, AND keeps wire cleanly accessible as a slide-over drawer! */
+body.focus-mode .workspace { grid-template-columns: minmax(0, 1fr); }
+body.focus-mode .queue-col { display: none; }
+body.focus-mode .wire-toggle { display: inline-flex; }
+body.focus-mode .wire-col {
+  display: flex;
+  position: fixed;
+  top: 48px;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 100vw;
+  z-index: 22;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, .4);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .18s ease-out, visibility .18s ease-out;
+}
+body.focus-mode .wire-col.open { transform: translateX(0); visibility: visible; }
+body.focus-mode .wire-close { display: inline-flex; }
+body.focus-mode.pad-open .workspace { grid-template-columns: minmax(0, 1fr) 380px; }
+
+/* Side-by-side Margin Note Pad */
+.notepad-col {
+  display: none;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+body.pad-open .notepad-col { display: flex; }
+body.pad-open:not(.focus-mode) .wire-col:not(.open) { display: none; }
+
+/* ---------- Queue (left column) ---------- */
+.queue-col {
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 0 24px;
+}
+.q-section { margin-bottom: 14px; }
+.q-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  text-align: left;
+}
+.q-sec-head.attn { color: var(--attn); }
+.q-sec-head.collapsible:hover { color: var(--fg); }
+.q-list { list-style: none; margin: 0; padding: 0; }
+.q-item { margin: 2px 8px; }
+.q-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--r-panel);
+  border-left: 3px solid transparent;
+  transition: background .12s ease;
+}
+.q-btn:hover { background: var(--bg-raise); }
+.q-btn.state-needs_you { border-left-color: var(--attn); }
+.q-btn[aria-current="true"] { background: var(--bg-raise); }
+.q-btn[aria-current="true"].state-needs_you { border-left-color: var(--attn); }
+.q-btn[aria-current="true"].state-in_progress { border-left-color: var(--progress); }
+.q-btn[aria-current="true"].state-sent_back { border-left-color: var(--fail); }
+.q-btn[aria-current="true"].state-done { border-left-color: var(--pass); }
+.q-btn[aria-current="true"].state-archived { border-left-color: var(--quiet); }
+
+.q-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+.q-id {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--quiet);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.q-time { font-family: var(--mono); font-size: 12px; color: var(--quiet); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.q-title {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--fg);
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.q-sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.q-sub .s-pass { color: var(--pass); font-weight: 600; }
+.q-sub .s-fail { color: var(--fail); font-weight: 600; }
+.q-sub .s-prog { color: var(--progress); font-weight: 600; }
+.q-turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--progress);
+}
+.q-turn .a-ico { width: 14px; height: 14px; }
+
+/* Shared buttons & chips */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-chip);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--bg);
+  white-space: nowrap;
+}
+.ui-btn:hover { border-color: var(--progress); background: var(--bg-raise); }
+.ui-btn.active { border-color: var(--progress); color: var(--progress); background: color-mix(in srgb, var(--progress) 12%, var(--bg)); }
+
+.pill-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-mark svg { width: 13px; height: 13px; }
+.pill-mark.stet { background: var(--pass-fill); color: var(--pass-on); }
+.pill-mark.dele { background: var(--fail-fill); color: var(--fail-on); }
+
+.soft-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--r-chip);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg-raise);
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+.soft-chip.sans { font-family: var(--sans); font-size: 13px; }
+.soft-chip.pass { color: var(--pass); background: color-mix(in srgb, var(--pass) 13%, var(--bg-raise)); }
+.soft-chip.fail { color: var(--fail); background: color-mix(in srgb, var(--fail) 13%, var(--bg-raise)); }
+.soft-chip.attn { color: var(--attn); background: color-mix(in srgb, var(--attn) 15%, var(--bg-raise)); }
+.soft-chip.progress { color: var(--progress); background: color-mix(in srgb, var(--progress) 14%, var(--bg-raise)); }
+.soft-chip.clickable { cursor: pointer; }
+.soft-chip.clickable:hover { filter: brightness(1.08); }
+
+/* ---------- Proof sheet (centre column) ---------- */
+.sheet-col {
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+}
+.sheet-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.sheet-inner { width: 100%; max-width: 75ch; margin: 0 auto; padding: 0 36px 48px; }
+
+.sheet-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  padding: 13px 36px 10px;
+}
+.sheet-header-inner { max-width: 75ch; margin: 0 auto; }
+.sh-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.sh-meta {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--quiet);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sh-meta .m-proj { color: var(--progress); font-weight: 700; }
+.sh-title {
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--fg);
+  letter-spacing: -.01em;
+}
+.sh-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; }
+
+/* Stage track WITH crisp 12px labels underneath */
+.stage-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+}
+.st-step { display: flex; flex-direction: column; gap: 3px; }
+.st-bar { width: 42px; height: 3.5px; border-radius: 2px; background: var(--line-strong); }
+.st-step.done .st-bar { background: var(--pass); }
+.st-step.now.st-needs_you .st-bar { background: var(--attn); }
+.st-step.now.st-in_progress .st-bar { background: var(--progress); }
+.st-step.now.st-sent_back .st-bar { background: var(--fail); }
+.st-step.now.st-done .st-bar { background: var(--pass); }
+.st-step.now.st-archived .st-bar { background: var(--quiet); }
+.st-lbl { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--quiet); line-height: 1.2; }
+.st-step.now .st-lbl { color: var(--fg); font-weight: 700; }
+
+.overflow-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  background: var(--bg-raise);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-panel);
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+  z-index: 20;
+}
+.overflow-menu[hidden] { display: none; }
+.overflow-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: var(--r-chip);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--fg);
+}
+.overflow-menu button:hover { background: var(--bg-hover); }
+
+/* Unified Status & Verdict Strip */
+.status-line {
+  margin-top: 14px;
+  padding: 9px 14px;
+  border-radius: var(--r-panel);
+  border-left: 3px solid var(--line-strong);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  font-size: 14px;
+  color: var(--fg-soft);
+}
+.status-line.needs_you { border-left-color: var(--attn); background: color-mix(in srgb, var(--attn) 9%, var(--bg)); }
+.status-line.in_progress { border-left-color: var(--progress); }
+.status-line.sent_back { border-left-color: var(--fail); }
+.status-line.done { border-left-color: var(--pass); }
+.status-line.archived { border-left-color: var(--quiet); }
+.sl-main { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.sl-main strong { color: var(--fg); font-weight: 700; }
+
+.reopen-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-panel);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reopen-box[hidden] { display: none; }
+.reopen-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+.lint-detail {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-chip);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--fg-soft);
+}
+.lint-detail[hidden] { display: none; }
+
+/* Since your last mark (1-line summary + inline unresolved preview) */
+.mark-summary-bar { margin-top: 10px; }
+.msb-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: var(--r-chip);
+  background: var(--bg);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg-soft);
+  text-align: left;
+}
+.msb-toggle:hover { background: var(--bg-raise); color: var(--fg); }
+.msb-left { display: inline-flex; align-items: center; gap: 8px; }
+.msb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pass); flex-shrink: 0; }
+.msb-dot.partial { background: var(--attn); }
+.msb-dot.open { background: var(--fail); }
+
+.notes-list { list-style: none; margin: 5px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.notes-list[hidden] { display: none; }
+.note-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 6px 12px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border-radius: var(--r-chip);
+  background: var(--bg);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.note-row.legacy { grid-template-columns: 18px minmax(0, 1fr); }
+.note-st { font-family: var(--mono); font-weight: 700; text-align: center; }
+.note-st.resolved { color: var(--pass); }
+.note-st.partial { color: var(--attn); }
+.note-st.open { color: var(--fail); }
+.note-st.neutral { color: var(--quiet); }
+.note-text { color: var(--fg); }
+.note-ada { color: var(--quiet); font-size: 13px; text-align: right; cursor: pointer; }
+
+/* Draft area */
+.draft-sec { margin-top: 18px; }
+.draft-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ver-pills { display: flex; align-items: center; gap: 4px; }
+.ver-btn {
+  padding: 4px 10px;
+  border-radius: var(--r-chip);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.ver-btn:hover { color: var(--fg); background: var(--bg-raise); }
+.ver-btn.active { color: var(--fg); background: var(--bg-raise); }
+
+.viewing-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  border-radius: var(--r-chip);
+  background: color-mix(in srgb, var(--progress) 14%, var(--bg));
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.diff-note { font-size: 13px; color: var(--quiet); margin: 0 0 14px; }
+
+.draft-prose {
+  font-family: var(--read);
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 68ch;
+  color: var(--fg);
+}
+.draft-prose h1 { font-family: var(--sans); font-size: 24px; font-weight: 700; line-height: 1.25; margin: 0 0 16px; color: var(--fg); }
+.draft-prose h2 { font-family: var(--sans); font-size: 20px; font-weight: 700; line-height: 1.3; margin: 24px 0 10px; }
+.draft-prose h3 { font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.35; margin: 20px 0 8px; }
+.draft-prose p { margin: 0 0 1.05em; }
+.draft-prose ol, .draft-prose ul { margin: 0 0 1.05em; padding-left: 1.45em; }
+.draft-prose li { margin-bottom: .45em; }
+.draft-prose blockquote { margin: 1em 0; padding: 4px 16px; border-left: 3px solid var(--line-strong); color: var(--fg-soft); }
+.draft-prose hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.draft-prose code { font-family: var(--mono); font-size: .84em; background: var(--bg); padding: 1px 5px; border-radius: var(--r-chip); }
+.draft-prose pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.5; background: var(--bg); border-radius: var(--r-panel); padding: 14px 16px; overflow-x: auto; }
+.draft-prose pre code { background: none; padding: 0; font-size: inherit; }
+.md-table { overflow-x: auto; margin: 1em 0; }
+.md-table table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 14.5px; }
+.md-table th, .md-table td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; }
+.md-table th { font-weight: 700; color: var(--fg); border-bottom-color: var(--line-strong); }
+
+.diff-ins {
+  background: color-mix(in srgb, var(--pass) 20%, transparent);
+  text-decoration: underline;
+  text-decoration-color: var(--pass);
+  text-underline-offset: 3px;
+  border-radius: 2px;
+}
+.diff-del {
+  background: color-mix(in srgb, var(--fail) 15%, transparent);
+  text-decoration: line-through;
+  opacity: .62;
+  border-radius: 2px;
+}
+.diff-block-ins { border-left: 3px solid var(--pass); padding-left: 10px; background: color-mix(in srgb, var(--pass) 8%, transparent); border-radius: 2px; }
+.diff-block-del { border-left: 3px solid var(--fail); padding-left: 10px; opacity: .65; text-decoration: line-through; }
+
+/* Select-to-quote floating pill */
+.quote-pop {
+  position: fixed;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .38);
+  transform: translate(-50%, -100%);
+}
+.quote-pop[hidden] { display: none; }
+
+/* Lower sections */
+.sheet-sec { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sec-label { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+.sec-toggle { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--fg-soft); }
+.sec-toggle:hover { color: var(--fg); }
+
+.rv-summary { margin: 0 0 12px; font-size: 14.5px; color: var(--fg-soft); }
+.finding-list { display: flex; flex-direction: column; gap: 6px; }
+.finding-item { border-radius: var(--r-chip); background: var(--bg); }
+.finding-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 14px;
+  min-width: 0;
+  border-radius: var(--r-chip);
+}
+.finding-head:hover { background: var(--bg-raise); }
+.sev-chip { font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: var(--r-chip); flex-shrink: 0; }
+.sev-chip.blocker { background: var(--fail-fill); color: var(--fail-on); text-transform: uppercase; }
+.sev-chip.major { border: 1px solid var(--fail); color: var(--fail); }
+.sev-chip.minor { border: 1px solid var(--line-strong); color: var(--fg-soft); }
+.f-dim { font-family: var(--mono); font-size: 12px; color: var(--quiet); flex-shrink: 0; }
+.f-loc { font-weight: 600; color: var(--fg); flex-shrink: 0; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-sum { color: var(--fg-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.f-chev { color: var(--quiet); flex-shrink: 0; font-weight: 700; }
+
+.finding-body { padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: 14px; display: flex; flex-direction: column; gap: 8px; }
+.finding-body[hidden] { display: none; }
+.f-kv { margin: 0; line-height: 1.5; color: var(--fg-soft); }
+.f-kv strong { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--quiet); display: block; margin-bottom: 2px; }
+
+.sub-disclosure { margin-top: 10px; }
+.sub-body { margin-top: 6px; padding: 10px 14px; background: var(--bg); border-radius: var(--r-chip); font-size: 14px; white-space: pre-wrap; color: var(--fg-soft); }
+.sub-body[hidden] { display: none; }
+.sub-body ol { margin: 0; padding-left: 1.3em; white-space: normal; }
+
+/* Version rail */
+.vrail { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; align-items: center; margin-top: 10px; }
+.vrail[hidden] { display: none; }
+.vrail-cat { font-family: var(--mono); font-size: 12px; color: var(--quiet); text-transform: uppercase; letter-spacing: .05em; }
+.vrail-files { display: flex; flex-wrap: wrap; gap: 6px; }
+.vrail-btn { padding: 3px 9px; border-radius: var(--r-chip); font-family: var(--mono); font-size: 12.5px; color: var(--quiet); background: var(--bg); }
+.vrail-btn:hover { background: var(--bg-raise); color: var(--fg); }
+.vrail-btn.current { color: var(--fg); font-weight: 700; background: var(--bg-raise); }
+
+/* ---------- Slim Auto-Grow Mark Bar ---------- */
+.mark-bar { flex: 0 0 auto; background: var(--bg-soft); border-top: 1px solid var(--line); padding: 10px 36px 12px; }
+body.pad-open .mark-bar { display: none; }
+.mark-bar-inner { max-width: 75ch; margin: 0 auto; }
+.mark-textarea {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  max-height: 184px;
+  padding: 9px 12px;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--fg);
+  font: 14.5px/1.45 var(--sans);
+  resize: none;
+  overflow-y: auto;
+}
+.mark-textarea::placeholder { color: var(--quiet); }
+.mark-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; margin-top: 8px; }
+.mark-left-tools { display: flex; align-items: center; gap: 10px; }
+.mark-hint { font-size: 12.5px; color: var(--quiet); margin: 0; }
+.mark-btns { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.btn-stet, .btn-dele {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--r-pill);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.btn-stet svg, .btn-dele svg { width: 15px; height: 15px; }
+.btn-stet { background: var(--pass-fill); color: var(--pass-on); }
+.btn-stet:hover:not(:disabled) { filter: brightness(1.06); }
+.btn-dele { background: var(--fail-fill); color: var(--fail-on); }
+.btn-dele:hover:not(:disabled) { filter: brightness(1.06); }
+
+/* ---------- Side-by-Side Full-Height Margin Note Pad ---------- */
+.notepad-head {
+  flex: 0 0 auto;
+  padding: 11px 16px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.notepad-title { margin: 0; font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--fg); display: inline-flex; align-items: center; gap: 8px; }
+.notepad-count { font-family: var(--mono); font-size: 12px; color: var(--quiet); font-weight: 500; }
+.notepad-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px; gap: 10px; }
+.notepad-tip { margin: 0; font-size: 13px; color: var(--quiet); }
+.notepad-textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 180px;
+  padding: 12px 14px;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-soft);
+  color: var(--fg);
+  font: 15px/1.6 var(--sans);
+  resize: none;
+}
+.notepad-textarea::placeholder { color: var(--quiet); }
+.notepad-foot { flex: 0 0 auto; padding: 12px 16px 14px; border-top: 1px solid var(--line); background: var(--bg-soft); display: flex; flex-direction: column; gap: 8px; }
+.notepad-foot .mark-btns { margin-left: 0; width: 100%; justify-content: flex-end; }
+
+/* Empty state */
+.empty-card { margin: 64px auto; max-width: 420px; padding: 28px 24px; border-radius: var(--r-panel); background: var(--bg); text-align: center; }
+.empty-card h2 { font-size: 18px; margin: 0 0 8px; color: var(--pass); }
+.empty-card p { margin: 0; color: var(--fg-soft); font-size: 14.5px; }
+
+/* ---------- The wire ---------- */
+.wire-backdrop { display: none; position: fixed; inset: 48px 0 0 0; background: rgba(0, 0, 0, .48); z-index: 18; }
+.wire-backdrop.open { display: block; }
+
+.wire-col { background: var(--bg); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.wire-head {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wire-title { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); margin: 0; }
+.seg { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-chip); padding: 2px; gap: 2px; }
+.seg button { padding: 3px 9px; border-radius: 3px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+.seg button:hover { color: var(--fg); }
+.seg button[aria-pressed="true"] { background: var(--bg-raise); color: var(--fg); }
+.wire-close { display: none; width: 28px; height: 28px; border-radius: var(--r-chip); border: 1px solid var(--line-strong); align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--fg); }
+
+.wire-feed { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 0 16px; }
+.day-sep { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 6px 12px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--quiet); border-bottom: 1px solid var(--line); }
+.task-sep {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 12px 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--progress);
+  text-align: left;
+  background: color-mix(in srgb, var(--bg-soft) 60%, var(--bg));
+  border-top: 1px solid var(--line);
+}
+.task-sep > span:first-child { white-space: nowrap; flex-shrink: 0; font-weight: 600; }
+.task-sep .ts-title { font-family: var(--sans); color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.round-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 12px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.round-head:hover { color: var(--fg); }
+
+.wire-line { padding: 8px 12px; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-left: 3px solid transparent; }
+.wire-line.for-author { border-left-color: var(--attn); background: color-mix(in srgb, var(--attn) 8%, transparent); }
+.wire-line.threaded { margin-left: 20px; border-left: 2px solid var(--line-strong); padding-top: 6px; padding-bottom: 6px; }
+.wl-row1 { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.kind-chip {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.kind-chip svg { width: 14px; height: 14px; display: block; }
+.kind-chip.progress { color: var(--progress); }
+.kind-chip.pass { color: var(--pass); }
+.kind-chip.fail { color: var(--fail); }
+.kind-chip.attn { color: var(--attn); }
+.kind-chip.quiet { color: var(--quiet); }
+
+.wl-actors { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 13.5px; font-weight: 500; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wl-actors .a-ico { width: 14px; height: 14px; }
+.wl-arrow { color: var(--quiet); font-family: var(--mono); font-size: 12px; }
+.wl-time { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--quiet); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+.wl-row2 { display: flex; align-items: baseline; gap: 6px; margin-top: 3px; padding-left: 27px; min-width: 0; }
+.wl-summary-wrap { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.wl-summary {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--fg-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  display: block;
+  width: 100%;
+}
+.wl-summary.clickable { cursor: pointer; text-align: left; }
+.wl-summary.clickable:hover { color: var(--fg); }
+.wl-meta-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--quiet); }
+.wl-meta-inline .m-pass { color: var(--pass); font-weight: 600; }
+.wl-meta-inline .m-fail { color: var(--fail); font-weight: 600; }
+.wl-meta-inline .m-attn { color: var(--attn); font-weight: 700; }
+.wl-file-link { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--progress); }
+.wl-file-link:hover { text-decoration: underline; }
+.wl-chev { font-family: var(--mono); font-size: 12px; color: var(--quiet); padding: 0 3px; flex-shrink: 0; }
+.wl-body { margin: 7px 0 2px 27px; padding: 9px 11px; background: var(--bg-soft); border-radius: var(--r-chip); font-size: 14.5px; line-height: 1.5; color: var(--fg); white-space: pre-wrap; max-width: 72ch; }
+.wl-body[hidden] { display: none; }
+.wl-actions { margin: 7px 0 0 27px; display: flex; align-items: center; gap: 8px; }
+
+.wire-receipt { padding: 4px 12px 4px 18px; font-size: 13px; color: var(--quiet); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid color-mix(in srgb, var(--line) 45%, transparent); }
+.wire-receipt .rdot { width: 6px; height: 6px; border-radius: 50%; background: var(--quiet); flex-shrink: 0; }
+.wire-receipt.live { color: var(--progress); font-weight: 500; }
+.wire-receipt.live .rdot { background: var(--progress); animation: pulse 1.4s ease-in-out infinite; }
+.wire-receipt .wl-time { margin-left: auto; }
+.receipt-fold-btn { width: 100%; text-align: left; padding: 5px 12px 5px 18px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+.receipt-fold-btn:hover { color: var(--fg); }
+
+/* Composer */
+.composer { flex: 0 0 auto; border-top: 1px solid var(--line); background: var(--bg-soft); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.reply-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; border-left: 2px solid var(--attn); background: var(--bg); font-size: 12.5px; color: var(--fg-soft); border-radius: 0 var(--r-chip) var(--r-chip) 0; }
+.reply-banner[hidden] { display: none; }
+.comp-top { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; min-width: 0; }
+.task-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: var(--r-chip); background: var(--bg); color: var(--fg-soft); font-family: var(--mono); font-size: 12px; max-width: 120px; min-width: 0; }
+.task-chip[hidden] { display: none; }
+.task-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-chip button { color: var(--quiet); font-weight: 700; }
+.comp-select { background: var(--bg); color: var(--fg); border: 1px solid var(--line-strong); border-radius: var(--r-chip); padding: 2px 6px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; }
+.kind-tog { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-chip); background: var(--bg); padding: 2px; }
+.kind-tog button { padding: 2px 7px; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--quiet); border-radius: 2px; }
+.kind-tog button[aria-pressed="true"] { background: var(--bg-raise); color: var(--fg); }
+.comp-row { display: flex; align-items: flex-end; gap: 8px; }
+.comp-input { flex: 1; min-height: 36px; max-height: 112px; padding: 7px 10px; border-radius: var(--r-chip); border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg); font: 14px/1.4 var(--sans); resize: none; }
+.comp-send { padding: 7px 14px; border-radius: var(--r-chip); background: var(--progress); color: var(--bg); font-family: var(--sans); font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.comp-send:hover { filter: brightness(1.07); }
+
+/* Toasts & Dialog */
+.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; gap: 8px; max-width: 390px; }
+.toast { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--r-panel); background: var(--bg-raise); border: 1px solid var(--line-strong); border-left: 3px solid var(--pass); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); font-size: 13.5px; animation: slideUp .16s ease-out; }
+.toast.err { border-left-color: var(--fail); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.toast-msg { margin: 0; flex: 1; }
+
+dialog { padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-panel); background: var(--bg-soft); color: var(--fg); max-width: 640px; width: calc(100% - 32px); max-height: 84vh; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.dlg-head h2 { margin: 0; font-family: var(--sans); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.dlg-body { padding: 16px 20px 20px; overflow-y: auto; max-height: calc(84vh - 52px); font-size: 14px; }
+.dlg-body h3 { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--quiet); margin: 18px 0 8px; }
+.dlg-body h3:first-child { margin-top: 0; }
+.legend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.legend-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.kbd { display: inline-block; padding: 1px 6px; border-radius: var(--r-chip); border: 1px solid var(--line-strong); background: var(--bg); font-family: var(--mono); font-size: 12px; font-weight: 600; }
+
+/* ---------- Responsive breakpoints ---------- */
+@media (max-width: 1359px) {
+  .workspace { grid-template-columns: 240px minmax(0, 1fr); }
+  body.pad-open .workspace { grid-template-columns: minmax(0, 1fr) 360px; }
+  body.pad-open .queue-col { display: none; }
+
+  .wire-toggle { display: inline-flex; }
+  .wire-col {
+    display: flex;
+    position: fixed;
+    top: 48px;
+    right: 0;
+    bottom: 0;
+    width: 400px;
+    max-width: 100vw;
+    z-index: 22;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, .38);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .18s ease-out, visibility .18s ease-out;
+  }
+  .wire-col.open { transform: translateX(0); visibility: visible; }
+  .wire-close { display: inline-flex; }
+  .sheet-header { padding: 12px 24px 10px; }
+  .sheet-inner { padding: 0 24px 40px; }
+  .mark-bar { padding: 10px 24px 12px; }
+  .trust-meter { display: none; }
+}
+
+@media (max-width: 999px) {
+  html, body { overflow-x: clip; }
+  body { overflow-y: auto; }
+  .masthead { position: sticky; top: 0; z-index: 25; gap: 6px; padding: 0 10px; }
+  .brand { font-size: 13.5px; letter-spacing: .04em; }
+  .mast-right { gap: 6px; }
+  .needs-pill { padding: 3px 9px; font-size: 12px; gap: 4px; }
+  .wire-toggle { padding: 3px 8px; font-size: 12px; gap: 4px; }
+  .icon-btn { width: 28px; height: 28px; font-size: 13px; }
+  .live-dot, .presence { display: none; }
+  .mobile-switcher { display: block; }
+  .workspace { display: block; overflow: visible; }
+  .queue-col { display: none; }
+  .sheet-col, .sheet-scroll { overflow: visible; }
+  .sheet-header { position: static; padding: 14px 16px 10px; }
+  .sheet-inner { padding: 0 16px 28px; }
+  .mark-bar { position: sticky; bottom: 0; padding: 10px 16px; }
+  .wire-col { width: 100vw; }
+  body.pad-open .notepad-col {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 58vh;
+    z-index: 26;
+    border-left: 0;
+    border-top: 2px solid var(--line-strong);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, .45);
+  }
+  .note-row { grid-template-columns: 18px minmax(0, 1fr); }
+  .note-ada { text-align: left; grid-column: 2; }
+  .finding-head { flex-wrap: wrap; }
+  .f-loc { max-width: 100%; }
+  .f-sum { flex-basis: calc(100% - 20px); }
+  .legend-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <h1 class="brand" id="deskBrand">The Copy Desk</h1>
+  <div class="presence" id="presence" aria-label="Desk team"></div>
+  <div class="mast-right">
+    <button class="needs-pill" id="needsPill" type="button" hidden></button>
+    <span class="trust-meter" id="trustMeter" title="Tasks accepted on first mark / total tasks marked."></span>
+    <button class="wire-toggle" id="wireToggle" type="button" aria-expanded="false" aria-controls="wireCol" title="Open Wire drawer (w)">
+      <span>Wire</span><span class="wt-badge" id="wireBadge" hidden></span>
+    </button>
+    <span class="live-dot" id="liveDot" title="Connected"><span class="dot" aria-hidden="true"></span><span id="liveWord"></span></span>
+    <button class="icon-btn" id="helpBtn" type="button" aria-label="Help and legend" title="Help &amp; legend (?)">?</button>
+    <div class="theme-wrap">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Choose theme" aria-haspopup="menu" aria-expanded="false" title="Theme">◐</button>
+      <div class="theme-menu" id="themeMenu" role="menu" hidden></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-switcher">
+  <label class="sr" for="mobileSelect">Select task</label>
+  <select id="mobileSelect"></select>
+</div>
+
+<div class="workspace">
+  <nav class="queue-col" id="queueCol" aria-label="Task queue"></nav>
+  <main class="sheet-col" id="sheetCol" aria-label="Proof sheet"></main>
+  <aside class="notepad-col" id="notepadCol" aria-label="Margin note pad"></aside>
+
+  <div class="wire-backdrop" id="wireBackdrop"></div>
+  <aside class="wire-col" id="wireCol" aria-label="The wire">
+    <div class="wire-head">
+      <h2 class="wire-title">The wire</h2>
+      <div class="seg" role="group" aria-label="Wire filter">
+        <button type="button" data-wfilter="all" aria-pressed="false">All</button>
+        <button type="button" data-wfilter="for_you" aria-pressed="false" id="wfForYou">For you</button>
+        <button type="button" data-wfilter="task" aria-pressed="true" id="wfTask">This task</button>
+      </div>
+      <button class="wire-close" id="wireClose" type="button" aria-label="Close wire">×</button>
+    </div>
+    <div class="wire-feed" id="wireFeed"></div>
+    <form class="composer" id="composer">
+      <div class="reply-banner" id="replyBanner" hidden>
+        <span id="replyText"></span>
+        <button type="button" id="replyCancel" aria-label="Cancel reply">×</button>
+      </div>
+      <div class="comp-top">
+        <span class="task-chip" id="compTaskChip" hidden>
+          <span id="compTaskName"></span>
+          <button type="button" id="compTaskClear" title="Post desk-wide" aria-label="Detach task">×</button>
+        </span>
+        <label class="sr" for="compTo">Recipient</label>
+        <select class="comp-select" id="compTo">
+          <option value="coordinator" id="compToCoord">to: Nora</option>
+          <option value="researcher">to: Vera</option>
+          <option value="writer">to: Lyra</option>
+          <option value="editor">to: Ada</option>
+          <option value="">to: Everyone</option>
+        </select>
+        <div class="kind-tog" role="group" aria-label="Message kind">
+          <button type="button" data-ckind="note" aria-pressed="true">note</button>
+          <button type="button" data-ckind="question" aria-pressed="false">question</button>
+        </div>
+      </div>
+      <div class="comp-row">
+        <label class="sr" for="compInput">Message</label>
+        <textarea class="comp-input" id="compInput" rows="1" placeholder="Message Nora…"></textarea>
+        <button class="comp-send" type="submit" id="compSend">Send</button>
+      </div>
+    </form>
+  </aside>
+</div>
+
+<button class="quote-pop" id="quotePop" type="button" hidden>＋ Quote in note</button>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dlg-head">
+    <h2 id="helpTitle">Copy Desk — Legend &amp; Shortcuts</h2>
+    <button class="icon-btn" id="helpClose" type="button" aria-label="Close help">×</button>
+  </div>
+  <div class="dlg-body" id="helpBody" tabindex="-1"></div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var POLL_MS = 1000;
+  var STATE_MS = 5000;
+
+  // ---------- Inline SVG Icons (fixed static strings only) ----------
+  function glyph(inner, sw) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.85) +
+      '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+
+  var ACTOR_ICONS = {
+    author: glyph('<path d="M6.8 8.6C6.8 5.5 9 3.5 12 3.5s5.2 2 5.2 5.1l-.8 6.6L12 22l-4.4-6.8z"/><path d="M12 22v-8.3"/><circle cx="12" cy="12.4" r="1.9"/>', 1.7),
+    coordinator: glyph('<path d="M5 18.6 15.6 8" stroke-width="2"/><path d="M2.9 21.1 5 18.6" stroke-width="3.3"/><path d="M19 1.9v5.8M16.1 4.8h5.8" stroke-width="2"/>', 1.7),
+    researcher: glyph('<circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.3 15.3 20.6 20.6"/>', 1.7),
+    writer: glyph('<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M10.5 13.5 13.5 10.5"/><path d="M13.8 10.2 16.8 7.2"/>', 1.7),
+    editor: glyph('<path d="M2.6 12s3.8-6.4 9.4-6.4S21.4 12 21.4 12s-3.8 6.4-9.4 6.4S2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.9"/>', 1.7)
+  };
+
+  var KIND_ICONS = {
+    "handoff":        { svg: glyph('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>', 1.95), cls: "progress", label: "Handed off" },
+    "verdict-accept": { svg: glyph('<path d="m4.5 12.5 5 5 10-11"/>', 2.2), cls: "pass", label: "Ada: accept" },
+    "verdict-revise": { svg: glyph('<path d="M4.5 5v4.5H9"/><path d="M5.2 9.5a7.5 7.5 0 1 1 .8 6.8"/>', 2.0), cls: "fail", label: "Ada: revise" },
+    "verdict-reject": { svg: glyph('<path d="m6 6 12 12M18 6 6 18"/>', 2.1), cls: "fail", label: "Ada: reject" },
+    "mark-stet":      { svg: glyph('<path d="m4.5 12.5 5 5 10-11"/>', 2.3), cls: "pass", label: "Author: accept (stet)", pill: "stet" },
+    "mark-dele":      { svg: glyph('<path d="M4.5 5v4.5H9"/><path d="M5.2 9.5a7.5 7.5 0 1 1 .8 6.8"/>', 2.1), cls: "fail", label: "Author: send back (dele)", pill: "dele" },
+    "question":       { svg: glyph('<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5.1.8c0 1.6-2.6 2-2.6 3.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor" stroke="none"/>', 1.85), cls: "attn", label: "Question (yellow when open for you)" },
+    "answer":         { svg: glyph('<path d="M6 5v6.5a3 3 0 0 0 3 3h10"/><path d="m14.5 10.5 4.5 4-4.5 4"/>', 1.95), cls: "quiet", label: "Answer" },
+    "flag":           { svg: glyph('<path d="M12 3.2 21.5 19.8h-19Z"/><path d="M12 9.2v4.6"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor" stroke="none"/>', 1.9), cls: "attn", label: "Flag for author" },
+    "call":           { svg: glyph('<path d="M12 3.2 20.8 12 12 20.8 3.2 12Z" fill="color-mix(in srgb, currentColor 22%, transparent)"/>', 1.9), cls: "progress", label: "Logged call (settled preference)" },
+    "note":           { svg: glyph('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7.5a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.2V16.5H6.5A2.5 2.5 0 0 1 4 14Z"/>', 1.9), cls: "quiet", label: "Note" }
+  };
+
+  var THEMES = [
+    { key: "dark",  name: "Gruvbox Dark", scheme: "dark",  color: "#181a1b", swatch: "#222425", dot: "#fabd2f" },
+    { key: "dusk",  name: "Nordic Dusk",  scheme: "dark",  color: "#15181e", swatch: "#1d2129", dot: "#80a9d8" },
+    { key: "riso",  name: "Riso Light",   scheme: "light", color: "#f6ebd4", swatch: "#fffbf2", dot: "#c2431f" },
+    { key: "paper", name: "Warm Paper",   scheme: "light", color: "#f2f0ea", swatch: "#fbfaf7", dot: "#257357" }
+  ];
+
+  var ACTOR_ORDER = ["author", "coordinator", "researcher", "writer", "editor"];
+  var ROLE_VERB = { researcher: "researching", writer: "drafting", editor: "reviewing", coordinator: "routing", author: "marking" };
+  var STAGES = [
+    { key: "intake", label: "Brief" },
+    { key: "research", label: "Research" },
+    { key: "draft", label: "Draft" },
+    { key: "review", label: "Review" },
+    { key: "done", label: "Done" }
+  ];
+
+  // ---------- App state ----------
+  var state = {
+    tasks: [],
+    events: [],
+    actors: {},
+    deskName: "The Copy Desk",
+    stats: { marked: 0, first_pass_stet: 0, streak: 0, needs_you: 0, open_for_author: 0 },
+    lastId: 0,
+    online: true,
+    polling: false,
+    lastStateFetch: 0,
+    booted: false,
+    selectedTask: null,
+    collapsedSections: { done: true, archived: true },
+    wireFilter: "all", // auto-switches to "task" when a task is selected
+    wireDrawerOpen: false,
+    focusMode: false,
+    padOpen: false,
+    notesOpen: false,
+    filesOpen: false,
+    reopenOpen: false,
+    viewingFile: null,
+    selectedDraftFile: null,
+    diffMode: false,
+    rawReview: false,
+    compKind: "note",
+    compTaskDetached: false,
+    replyTo: null,
+    posting: false,
+    deciding: false,
+    pendingQuote: "",
+    sheetSig: null,
+    wireSig: null,
+    artifacts: {} // "taskId::file::mtime" -> data
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function actorKey(a) { return String(a || "").trim().toLowerCase(); }
+  function actorName(k) {
+    var key = actorKey(k);
+    if (state.actors && state.actors[key] && state.actors[key].name) return state.actors[key].name;
+    var map = { author: "Author", coordinator: "Nora", researcher: "Vera", writer: "Lyra", editor: "Ada" };
+    return map[key] || (key ? key.charAt(0).toUpperCase() + key.slice(1) : "Unknown");
+  }
+  function makeActorIcon(key) {
+    var k = actorKey(key);
+    var sp = el("span", "a-ico");
+    sp.setAttribute("data-actor", k);
+    sp.innerHTML = ACTOR_ICONS[k] || "";
+    return sp;
+  }
+  function makeKindChip(kindKey, overrideCls, titleText) {
+    var def = KIND_ICONS[kindKey] || KIND_ICONS.note;
+    if (def.pill) {
+      var pill = el("span", "pill-mark " + def.pill);
+      pill.title = titleText || def.label;
+      var ic = document.createElement("span");
+      ic.innerHTML = def.svg;
+      if (ic.firstChild) pill.appendChild(ic.firstChild);
+      pill.appendChild(document.createTextNode(def.pill));
+      return pill;
+    }
+    var sp = el("span", "kind-chip " + (overrideCls || def.cls));
+    sp.title = titleText || def.label;
+    sp.innerHTML = def.svg;
+    return sp;
+  }
+  function relTime(ts) {
+    if (!ts) return "—";
+    var diff = Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 1000));
+    if (diff < 30) return "now";
+    if (diff < 60) return diff + "s";
+    var m = Math.floor(diff / 60);
+    if (m < 60) return m + "m";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + "h";
+    return Math.floor(h / 24) + "d";
+  }
+  function mmss(sinceTs) {
+    var s = Math.max(0, Math.floor((Date.now() - new Date(sinceTs).getTime()) / 1000));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ":" + (r < 10 ? "0" + r : r);
+  }
+  function fmtDuration(sec) {
+    if (!sec || sec < 1) return "";
+    if (sec < 60) return sec + "s";
+    var m = Math.floor(sec / 60);
+    var r = sec % 60;
+    return r ? (m + "m" + (r < 10 ? "0" + r : r) + "s") : (m + "m");
+  }
+  function hhmm(ts) {
+    var d = new Date(ts);
+    if (isNaN(d)) return "";
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  function hhmmss(d) {
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
+  }
+  function dayLabel(ts) {
+    var d = new Date(ts);
+    if (isNaN(d)) return "";
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var mos = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return days[d.getDay()] + " · " + mos[d.getMonth()] + " " + d.getDate();
+  }
+  function shortDate(ts) {
+    var d = new Date(ts);
+    if (isNaN(d)) return "";
+    var mos = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return mos[d.getMonth()] + " " + d.getDate();
+  }
+  function getTask(id) {
+    for (var i = 0; i < state.tasks.length; i++) if (state.tasks[i].id === id) return state.tasks[i];
+    return null;
+  }
+  function countNoteItems(text) {
+    if (!text) return 0;
+    return text.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).length;
+  }
+  function getDraftNote(taskId) {
+    try { return localStorage.getItem("desk-draft-" + taskId) || ""; } catch (e) { return ""; }
+  }
+  function setDraftNote(taskId, val) {
+    try {
+      if (val) localStorage.setItem("desk-draft-" + taskId, val);
+      else localStorage.removeItem("desk-draft-" + taskId);
+    } catch (e) {}
+  }
+  function autoGrow(ta) {
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.min(184, Math.max(40, ta.scrollHeight)) + "px";
+  }
+
+  // ---------- Toasts ----------
+  function showToast(msg, opts) {
+    opts = opts || {};
+    var box = el("div", "toast" + (opts.err ? " err" : ""));
+    box.setAttribute("role", opts.err ? "alert" : "status");
+    box.appendChild(el("p", "toast-msg", msg));
+    if (opts.copyText) {
+      var cp = el("button", "ui-btn", "Copy ping");
+      cp.type = "button";
+      cp.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(opts.copyText).catch(function () {});
+        cp.textContent = "Copied";
+      });
+      box.appendChild(cp);
+    }
+    var x = el("button", "icon-btn", "×");
+    x.type = "button";
+    x.setAttribute("aria-label", "Dismiss");
+    x.style.width = "24px"; x.style.height = "24px";
+    x.addEventListener("click", function () { if (box.parentNode) box.parentNode.removeChild(box); });
+    box.appendChild(x);
+    $("toasts").appendChild(box);
+    while ($("toasts").children.length > 4) $("toasts").removeChild($("toasts").firstChild);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, opts.copyText ? 9000 : (opts.err ? 7500 : 4500));
+  }
+
+  // ---------- Network & Artifact Cache ----------
+  function setOnline(ok) {
+    state.online = ok;
+    var ld = $("liveDot");
+    ld.className = "live-dot" + (ok ? "" : " down");
+    $("liveWord").textContent = ok ? "" : "Offline";
+    ld.title = ok ? ("Last checked " + hhmmss(new Date())) : "Server offline";
+  }
+
+  function fetchState() {
+    return fetch("/api/state", { cache: "no-store" })
+      .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(function (data) {
+        setOnline(true);
+        if (data.desk_name) state.deskName = String(data.desk_name);
+        state.tasks = Array.isArray(data.tasks) ? data.tasks : [];
+        state.events = Array.isArray(data.events) ? data.events : [];
+        state.actors = data.actors && typeof data.actors === "object" ? data.actors : {};
+        state.stats = data.stats || state.stats;
+        state.lastId = state.events.reduce(function (m, e) { return Math.max(m, Number(e.id) || 0); }, state.lastId);
+        state.lastStateFetch = Date.now();
+
+        // Auto-select first needs_you task on initial boot (§5.9)
+        if (!state.booted) {
+          state.booted = true;
+          var firstNeeds = state.tasks.find(function (t) { return t.state === "needs_you"; });
+          if (firstNeeds) {
+            state.selectedTask = firstNeeds.id;
+            state.wireFilter = "task";
+          }
+        } else if (state.selectedTask && !getTask(state.selectedTask)) {
+          state.selectedTask = null;
+        }
+        renderAll(false);
+        return data;
+      })
+      .catch(function () { setOnline(false); });
+  }
+
+  function poll() {
+    if (state.polling) return;
+    state.polling = true;
+    fetch("/api/events?since=" + encodeURIComponent(state.lastId), { cache: "no-store" })
+      .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(function (data) {
+        setOnline(true);
+        var fresh = Array.isArray(data.events) ? data.events : [];
+        if (fresh.length > 0) {
+          var newest = fresh.reduce(function (m, e) { return Math.max(m, Number(e.id) || 0); }, state.lastId);
+          if (newest > state.lastId) state.lastId = newest;
+          return fetchState();
+        }
+        if (Date.now() - state.lastStateFetch >= STATE_MS) return fetchState();
+      })
+      .catch(function () { setOnline(false); })
+      .then(function () { state.polling = false; });
+  }
+
+  function fetchArtifact(taskId, file) {
+    var t = getTask(taskId);
+    var ver = (t && t.last_updated) ? t.last_updated : "";
+    var cacheKey = taskId + "::" + file + "::" + ver;
+    if (state.artifacts[cacheKey]) return Promise.resolve(state.artifacts[cacheKey]);
+    var url = "/api/artifact?task=" + encodeURIComponent(taskId) + "&file=" + encodeURIComponent(file);
+    return fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          if (!res.ok || data.ok === false) throw new Error(data.error || ("HTTP " + res.status));
+          state.artifacts[cacheKey] = data;
+          return data;
+        });
+      });
+  }
+
+  function postDecisionApi(taskId, verdict, comment) {
+    return fetch("/api/decision", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ task_id: taskId, verdict: verdict, comment: comment || "" })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || data.ok === false) throw new Error(data.error || ("HTTP " + res.status));
+        return data;
+      });
+    });
+  }
+
+  function postArchiveApi(taskId, archived) {
+    return fetch("/api/archive", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ task_id: taskId, archived: !!archived })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || data.ok === false) throw new Error(data.error || ("HTTP " + res.status));
+        return data;
+      });
+    });
+  }
+
+  function postEventApi(payload) {
+    return fetch("/api/events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || data.ok === false) throw new Error(data.error || ("HTTP " + res.status));
+        return data;
+      });
+    });
+  }
+
+  // ---------- Event Normalization & Folding (§6.2, §9) ----------
+  function findRepliesMap() {
+    var map = {};
+    state.events.forEach(function (e) {
+      var rid = e.meta && e.meta.reply_to;
+      if (rid !== undefined && rid !== null) {
+        if (!map[rid]) map[rid] = [];
+        map[rid].push(e);
+      }
+    });
+    return map;
+  }
+  function isOpenForAuthor(e, replies) {
+    return (e.type === "question" || e.type === "flag") && actorKey(e.to) === "author" && !(replies[e.id] && replies[e.id].length);
+  }
+  function inferKind(e) {
+    var t = String(e.type || "note").toLowerCase();
+    var c = String(e.content || "");
+    if (t === "decision") {
+      var v = (e.meta && e.meta.verdict) || (/^\s*(accept|stet)/i.test(c) ? "accept" : "iterate");
+      return v === "accept" ? "mark-stet" : "mark-dele";
+    }
+    if (t === "handoff" && actorKey(e.actor) === "editor") {
+      var mv = e.meta && e.meta.verdict;
+      if (mv) return "verdict-" + mv;
+      var m = /\b(accept|revise|reject)\b/i.exec((e.summary || c).slice(0, 60));
+      if (m) return "verdict-" + m[1].toLowerCase();
+    }
+    return t;
+  }
+  function deriveSummaryAndBody(e) {
+    var content = String(e.content || "").trim();
+    if (e.summary) return { summary: e.summary, body: content && content !== e.summary ? content : "" };
+    var work = content;
+    if (e.type === "decision") {
+      work = work.replace(/^\s*(accept|iterate)\s*(?:[—\-:]\s*)?/i, "").trim();
+      if (!work) return { summary: /^\s*accept/i.test(content) ? "Accepted" : "Sent back", body: "" };
+    }
+    var firstLine = work.split("\n")[0].trim();
+    var sentMatch = firstLine.match(/^(.{12,88}?[.!?])(?:\s+|$)/);
+    var sum = sentMatch ? sentMatch[1] : (firstLine.length > 88 ? firstLine.slice(0, 88).trimEnd() + "…" : firstLine);
+    return { summary: sum, body: sum === work ? "" : work };
+  }
+  function artifactPathFrom(e) {
+    var m = /^\s*wrote\s+tasks\/([^\s\/]+)\/([^\s\/]+)\s*$/.exec(String(e.content || ""));
+    return m ? m[2] : null;
+  }
+
+  function foldEvents(rawEvents, replies) {
+    var items = [], usedIds = {}, answeredIds = {};
+    var foldedMeta = {}; // event id -> { duration, artifact }
+    Object.keys(replies).forEach(function (k) { replies[k].forEach(function (a) { answeredIds[a.id] = true; }); });
+
+    for (var i = 0; i < rawEvents.length; i++) {
+      var e = rawEvents[i];
+      if (usedIds[e.id] || answeredIds[e.id]) continue;
+
+      if (e.type === "status" && /^start/i.test(String(e.content || ""))) {
+        var matchIdx = -1;
+        for (var j = i + 1; j < rawEvents.length; j++) {
+          var n = rawEvents[j];
+          if (actorKey(n.actor) === actorKey(e.actor) && n.task_id === e.task_id) {
+            if (n.type === "handoff" || n.type === "artifact") { matchIdx = j; break; }
+            if (n.type === "status") { usedIds[e.id] = true; matchIdx = -2; break; }
+          }
+        }
+        if (matchIdx === -2) continue;
+        if (matchIdx >= 0) {
+          var target = rawEvents[matchIdx];
+          if (!foldedMeta[target.id]) foldedMeta[target.id] = {};
+          foldedMeta[target.id].duration = Math.max(1, Math.round((new Date(target.ts) - new Date(e.ts)) / 1000));
+          usedIds[e.id] = true;
+          continue;
+        }
+        // Only show live line if within 2h staleness cap
+        if ((Date.now() - new Date(e.ts).getTime()) <= 7200000) {
+          items.push({ kind: "live", event: e });
+        } else {
+          items.push({ kind: "receipt", event: e, text: actorName(e.actor) + " started " + (e.task_id || "") });
+        }
+        continue;
+      }
+
+      if (e.type === "artifact") {
+        var fname = artifactPathFrom(e), attached = false;
+        if (fname) {
+          for (var k = Math.max(0, i - 2); k < Math.min(rawEvents.length, i + 4); k++) {
+            var h = rawEvents[k];
+            if (h.type === "handoff" && actorKey(h.actor) === actorKey(e.actor) && h.task_id === e.task_id && Math.abs(new Date(h.ts) - new Date(e.ts)) <= 10000) {
+              if (!foldedMeta[h.id]) foldedMeta[h.id] = {};
+              foldedMeta[h.id].artifact = fname;
+              if (foldedMeta[e.id] && foldedMeta[e.id].duration && !foldedMeta[h.id].duration) {
+                foldedMeta[h.id].duration = foldedMeta[e.id].duration;
+              }
+              usedIds[e.id] = true; attached = true; break;
+            }
+          }
+        }
+        if (attached) continue;
+        items.push({ kind: "receipt", event: e, text: actorName(e.actor) + " wrote " + (fname || e.content), file: fname });
+        continue;
+      }
+
+      if (e.type === "archive") {
+        var archAct = (e.meta && e.meta.archived === false) ? "unarchived" : "archived";
+        items.push({ kind: "receipt", event: e, text: actorName(e.actor) + " " + archAct + " " + (e.task_id || "") });
+        continue;
+      }
+
+      items.push({ kind: "line", event: e, replies: replies[e.id] || [], extra: foldedMeta[e.id] || {} });
+    }
+
+    // Backfill extra for any line whose target got folded after it was queued
+    items.forEach(function (it) {
+      if (it.kind === "line" && foldedMeta[it.event.id]) it.extra = foldedMeta[it.event.id];
+    });
+
+    // Collapse >= 3 consecutive receipts
+    var out = [], rbuf = [];
+    function flush() {
+      if (rbuf.length >= 3) out.push({ kind: "receipt-group", items: rbuf.slice(), ts: rbuf[rbuf.length - 1].event.ts });
+      else rbuf.forEach(function (r) { out.push(r); });
+      rbuf = [];
+    }
+    items.forEach(function (it) { if (it.kind === "receipt") rbuf.push(it); else { flush(); out.push(it); } });
+    flush();
+    return out;
+  }
+
+  // ---------- Safe DOM Markdown Renderer ----------
+  var INLINE_SRC = "`([^`]+)`|\\*\\*([\\s\\S]+?)\\*\\*|\\*([^*\\n]+)\\*|\\[([^\\]\\n]+)\\]\\(([^)\\s]+)\\)";
+  function inlineInto(parent, text) {
+    var s = String(text === null || text === undefined ? "" : text);
+    if (!s) return;
+    var re = new RegExp(INLINE_SRC, "g"), last = 0, m;
+    while ((m = re.exec(s)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(s.slice(last, m.index)));
+      if (m[1] !== undefined) parent.appendChild(el("code", null, m[1]));
+      else if (m[2] !== undefined) { var st = el("strong"); inlineInto(st, m[2]); parent.appendChild(st); }
+      else if (m[3] !== undefined) { var em = el("em"); inlineInto(em, m[3]); parent.appendChild(em); }
+      else if (m[4] !== undefined) {
+        if (/^(https?:\/\/|mailto:|\/|#)/i.test(m[5])) {
+          var a = el("a"); a.href = m[5]; a.target = "_blank"; a.rel = "noopener";
+          inlineInto(a, m[4]); parent.appendChild(a);
+        } else parent.appendChild(document.createTextNode(m[0]));
+      }
+      last = re.lastIndex;
+    }
+    if (last < s.length) parent.appendChild(document.createTextNode(s.slice(last)));
+  }
+
+  function isTableSep(line) { return /^\s{0,3}\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line) && line.indexOf("|") !== -1; }
+  function splitRow(line) {
+    var s = String(line).trim();
+    if (s.charAt(0) === "|") s = s.slice(1);
+    if (s.length && s.charAt(s.length - 1) === "|" && s.charAt(s.length - 2) !== "\\") s = s.slice(0, -1);
+    return s.split("|").map(function (x) { return x.trim(); });
+  }
+  function renderTable(lines, start) {
+    var head = splitRow(lines[start]);
+    var wrap = el("div", "md-table");
+    var table = el("table"), thead = el("thead"), hrow = el("tr");
+    head.forEach(function (c) { var th = el("th"); th.scope = "col"; inlineInto(th, c); hrow.appendChild(th); });
+    thead.appendChild(hrow); table.appendChild(thead);
+    var tbody = el("tbody"), i = start + 2;
+    while (i < lines.length && lines[i].indexOf("|") !== -1 && !/^\s*$/.test(lines[i])) {
+      var cells = splitRow(lines[i]), tr = el("tr");
+      for (var ci = 0; ci < head.length; ci++) { var td = el("td"); inlineInto(td, cells[ci] || ""); tr.appendChild(td); }
+      tbody.appendChild(tr); i++;
+    }
+    table.appendChild(tbody); wrap.appendChild(table);
+    return { node: wrap, next: i };
+  }
+  function preBlock(text) { var pre = el("pre"); pre.appendChild(el("code", null, text)); return pre; }
+  function isBlockStart(lines, i) {
+    var line = lines[i];
+    return /^\s{0,3}```/.test(line) || /^#{1,6}\s+/.test(line) || /^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(line) ||
+      /^\s{0,3}>\s?/.test(line) || /^\s*([-*+]|\d+[.)])\s+/.test(line) ||
+      (/^\s*\|/.test(line) && i + 1 < lines.length && isTableSep(lines[i + 1]));
+  }
+
+  function parseMarkdownBlocks(text) {
+    var clean = String(text || "").replace(/^---\n[\s\S]*?\n---\n?/, "").replace(/\r\n?/g, "\n");
+    var lines = clean.split("\n"), blocks = [], i = 0;
+    while (i < lines.length) {
+      var line = lines[i];
+      if (/^\s*$/.test(line)) { i++; continue; }
+      if (/^\s{0,3}```/.test(line)) {
+        var code = []; i++;
+        while (i < lines.length && !/^\s{0,3}```\s*$/.test(lines[i])) { code.push(lines[i]); i++; }
+        i++; blocks.push({ kind: "code", text: code.join("\n") }); continue;
+      }
+      var h = /^(#{1,6})\s+(.*)$/.exec(line);
+      if (h) { blocks.push({ kind: "h" + Math.min(3, h[1].length), text: h[2].replace(/\s+#+\s*$/, "").trim() }); i++; continue; }
+      if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(line)) { blocks.push({ kind: "hr", text: "" }); i++; continue; }
+      if (/^\s{0,3}\|/.test(line) && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+        var tbl = renderTable(lines, i);
+        blocks.push({ kind: "table", node: tbl.node, text: lines.slice(i, tbl.next).join("\n") });
+        i = tbl.next; continue;
+      }
+      if (/^\s{0,3}>\s?/.test(line)) {
+        var ql = [];
+        while (i < lines.length && /^\s{0,3}>\s?/.test(lines[i])) { ql.push(lines[i].replace(/^\s{0,3}>\s?/, "").trim()); i++; }
+        blocks.push({ kind: "blockquote", text: ql.join(" ") }); continue;
+      }
+      var li = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(line);
+      if (li) {
+        var ord = /\d/.test(li[2]), items = [];
+        while (i < lines.length) {
+          var it = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(lines[i]);
+          if (!it || /\d/.test(it[2]) !== ord) break;
+          var txt = it[3]; i++;
+          while (i < lines.length && /^\s+\S/.test(lines[i]) && !/^(\s*)([-*+]|\d+[.)])\s+/.test(lines[i])) { txt += " " + lines[i].trim(); i++; }
+          items.push(txt);
+        }
+        blocks.push({ kind: ord ? "ol" : "ul", items: items, text: items.join("\n") }); continue;
+      }
+      var para = [line.trim()]; i++;
+      while (i < lines.length && !/^\s*$/.test(lines[i]) && !isBlockStart(lines, i)) { para.push(lines[i].trim()); i++; }
+      blocks.push({ kind: "p", text: para.join(" ") });
+    }
+    return blocks;
+  }
+
+  function renderBlockEl(b) {
+    if (b.kind === "code") return preBlock(b.text);
+    if (b.kind === "hr") return el("hr");
+    if (b.kind === "table") return b.node.cloneNode(true);
+    if (b.kind === "ol" || b.kind === "ul") {
+      var list = el(b.kind);
+      b.items.forEach(function (it) { var liEl = el("li"); inlineInto(liEl, it); list.appendChild(liEl); });
+      return list;
+    }
+    if (b.kind === "blockquote") { var bq = el("blockquote"), p = el("p"); inlineInto(p, b.text); bq.appendChild(p); return bq; }
+    var node = el(b.kind); inlineInto(node, b.text); return node;
+  }
+
+  function renderMarkdown(text) {
+    var frag = document.createDocumentFragment();
+    parseMarkdownBlocks(text).forEach(function (b) { frag.appendChild(renderBlockEl(b)); });
+    return frag;
+  }
+
+  // ---------- Myers O(ND) Diff — Formatted Markdown Diff! ----------
+  function tokenizeWords(s) { return String(s || "").match(/\S+[ \t]*|[ \t]+/g) || []; }
+  function myersDiff(a, b, eq) {
+    eq = eq || function (x, y) { return x === y; };
+    var N = a.length, M = b.length, max = N + M, v = { 1: 0 }, trace = [];
+    for (var d = 0; d <= max; d++) {
+      var snap = {};
+      for (var k = -d; k <= d; k += 2) {
+        var x = (k === -d || (k !== d && (v[k - 1] || 0) < (v[k + 1] || 0))) ? (v[k + 1] || 0) : ((v[k - 1] || 0) + 1);
+        var y = x - k;
+        while (x < N && y < M && eq(a[x], b[y])) { x++; y++; }
+        v[k] = x; snap[k] = x;
+        if (x >= N && y >= M) { trace.push(snap); return backtrack(trace, a, b); }
+      }
+      trace.push(snap);
+    }
+    return [];
+  }
+  function backtrack(trace, a, b) {
+    var x = a.length, y = b.length, ops = [];
+    for (var d = trace.length - 1; d > 0; d--) {
+      var prev = trace[d - 1], k = x - y;
+      var pk = (k === -d || (k !== d && (prev[k - 1] || 0) < (prev[k + 1] || 0))) ? k + 1 : k - 1;
+      var px = prev[pk] || 0, py = px - pk;
+      while (x > px && y > py) { ops.push([0, a[x - 1]]); x--; y--; }
+      if (x === px) ops.push([1, b[y - 1]]); else ops.push([-1, a[x - 1]]);
+      x = px; y = py;
+    }
+    while (x > 0 && y > 0) { ops.push([0, a[x - 1]]); x--; y--; }
+    return ops.reverse();
+  }
+  function mergeWordOps(ops) {
+    var out = [];
+    ops.forEach(function (op) {
+      var last = out[out.length - 1];
+      if (last && last[0] === op[0]) last[1] += op[1];
+      else out.push([op[0], op[1]]);
+    });
+    return out;
+  }
+  function renderInlineDiffInto(parent, oldStr, newStr) {
+    var ops = mergeWordOps(myersDiff(tokenizeWords(oldStr), tokenizeWords(newStr)));
+    ops.forEach(function (op) {
+      if (op[0] === 0) inlineInto(parent, op[1]);
+      else if (op[0] === 1) { var ins = el("ins", "diff-ins"); inlineInto(ins, op[1]); parent.appendChild(ins); }
+      else { var del = el("del", "diff-del"); inlineInto(del, op[1]); parent.appendChild(del); }
+    });
+  }
+
+  function renderMarkdownDiff(oldText, newText) {
+    var frag = document.createDocumentFragment();
+    var oldTokCount = tokenizeWords(oldText).length, newTokCount = tokenizeWords(newText).length;
+    var paragraphFallback = oldTokCount > 8000 || newTokCount > 8000;
+    if (paragraphFallback) {
+      frag.appendChild(el("p", "diff-note", "Large file (> 8,000 tokens) — showing paragraph-level diff."));
+    }
+    var aBlocks = parseMarkdownBlocks(oldText), bBlocks = parseMarkdownBlocks(newText);
+    var bOps = myersDiff(aBlocks, bBlocks, function (x, y) { return x.kind === y.kind && x.text === y.text; });
+
+    // Walk block ops; pair adjacent deleted + inserted blocks of the same kind for inline formatted diff!
+    var i = 0;
+    while (i < bOps.length) {
+      if (bOps[i][0] === 0) {
+        frag.appendChild(renderBlockEl(bOps[i][1]));
+        i++; continue;
+      }
+      var dels = [], inss = [];
+      while (i < bOps.length && bOps[i][0] !== 0) {
+        if (bOps[i][0] === -1) dels.push(bOps[i][1]);
+        else inss.push(bOps[i][1]);
+        i++;
+      }
+      var paired = Math.min(dels.length, inss.length);
+      for (var p = 0; p < paired; p++) {
+        var db = dels[p], ib = inss[p];
+        if (!paragraphFallback && db.kind === ib.kind && (db.kind === "p" || db.kind === "h1" || db.kind === "h2" || db.kind === "h3" || db.kind === "blockquote")) {
+          var host = el(ib.kind === "blockquote" ? "blockquote" : ib.kind);
+          var target = ib.kind === "blockquote" ? el("p") : host;
+          renderInlineDiffInto(target, db.text, ib.text);
+          if (ib.kind === "blockquote") host.appendChild(target);
+          frag.appendChild(host);
+        } else if (!paragraphFallback && db.kind === ib.kind && (db.kind === "ol" || db.kind === "ul")) {
+          var list = el(ib.kind);
+          var liOps = myersDiff(db.items, ib.items);
+          var j = 0;
+          while (j < liOps.length) {
+            if (liOps[j][0] === 0) { var li0 = el("li"); inlineInto(li0, liOps[j][1]); list.appendChild(li0); j++; continue; }
+            var ld = [], liArr = [];
+            while (j < liOps.length && liOps[j][0] !== 0) {
+              if (liOps[j][0] === -1) ld.push(liOps[j][1]); else liArr.push(liOps[j][1]); j++;
+            }
+            var lp = Math.min(ld.length, liArr.length);
+            for (var q = 0; q < lp; q++) { var liM = el("li"); renderInlineDiffInto(liM, ld[q], liArr[q]); list.appendChild(liM); }
+            for (var q2 = lp; q2 < ld.length; q2++) { var liD = el("li", "diff-block-del"); inlineInto(liD, ld[q2]); list.appendChild(liD); }
+            for (var q3 = lp; q3 < liArr.length; q3++) { var liI = el("li", "diff-block-ins"); inlineInto(liI, liArr[q3]); list.appendChild(liI); }
+          }
+          frag.appendChild(list);
+        } else {
+          var delEl = renderBlockEl(db); delEl.classList.add("diff-block-del"); frag.appendChild(delEl);
+          var insEl = renderBlockEl(ib); insEl.classList.add("diff-block-ins"); frag.appendChild(insEl);
+        }
+      }
+      for (var d2 = paired; d2 < dels.length; d2++) {
+        var de = renderBlockEl(dels[d2]); de.classList.add("diff-block-del"); frag.appendChild(de);
+      }
+      for (var n2 = paired; n2 < inss.length; n2++) {
+        var ne = renderBlockEl(inss[n2]); ne.classList.add("diff-block-ins"); frag.appendChild(ne);
+      }
+    }
+    return frag;
+  }
+
+  // ---------- Render Masthead (§4.2) ----------
+  function renderMasthead() {
+    var n = (state.stats && state.stats.needs_you) || 0;
+    var deskLabel = state.deskName || "The Copy Desk";
+    document.title = (n > 0 ? "(" + n + ") " : "") + deskLabel;
+    var br = $("deskBrand"); if (br) br.textContent = deskLabel;
+    var coordNm = actorName("coordinator");
+    var cOpt = $("compToCoord"); if (cOpt) cOpt.textContent = "to: " + coordNm;
+    var cInp = $("compInput"); if (cInp) cInp.placeholder = "Message " + coordNm + "…";
+    var fav = $("faviconLink");
+    if (fav) {
+      var want = n > 0 ? "/icon-alert.svg" : "/icon.svg";
+      if (fav.getAttribute("href") !== want) fav.setAttribute("href", want);
+    }
+
+    var pres = $("presence");
+    pres.textContent = "";
+    var grp = el("div", "presence-glyphs");
+    var runningInfo = null;
+    ACTOR_ORDER.forEach(function (k) {
+      var a = (state.actors && state.actors[k]) || { key: k, name: actorName(k), role: "", state: "idle" };
+      var slot = el("span", "p-actor" + (a.state === "running" ? " running" : ""));
+      slot.title = a.name + (a.role ? " · " + a.role : "") + (a.ts ? " (" + relTime(a.ts) + (a.task_id ? " · " + a.task_id : "") + ")" : "");
+      slot.appendChild(makeActorIcon(k));
+      slot.appendChild(el("span", "p-dot"));
+      grp.appendChild(slot);
+      if (a.state === "running") runningInfo = a;
+    });
+    pres.appendChild(grp);
+    if (runningInfo) {
+      var act = el("span", "live-activity");
+      act.appendChild(document.createTextNode(runningInfo.name + " " + (ROLE_VERB[runningInfo.key] || "working") + " " + (runningInfo.task_id || "") + " · "));
+      var tm = el("span", "timer", mmss(runningInfo.ts));
+      tm.setAttribute("data-since", runningInfo.ts);
+      act.appendChild(tm);
+      pres.appendChild(act);
+    }
+
+    var pill = $("needsPill");
+    if (n > 0) {
+      pill.hidden = false;
+      pill.textContent = "";
+      pill.appendChild(el("span", "ndot"));
+      pill.appendChild(document.createTextNode("Needs you " + n));
+      var openEv = (state.stats && state.stats.open_for_author) || 0;
+      pill.title = (n - openEv) + " task(s) + " + openEv + " open item(s) for " + actorName("author");
+    } else {
+      pill.hidden = true;
+    }
+
+    var st = state.stats || {};
+    $("trustMeter").textContent = "first-pass stet " + (st.first_pass_stet || 0) + "/" + (st.marked || 0);
+
+    var openForAuthor = (state.stats && state.stats.open_for_author) || 0;
+    var badge = $("wireBadge");
+    var wireToggle = $("wireToggle");
+    if (openForAuthor > 0) {
+      badge.textContent = String(openForAuthor);
+      badge.hidden = false;
+      if (wireToggle) wireToggle.title = "Wire — " + openForAuthor + " open item(s) waiting for " + actorName("author") + " (w)";
+    } else {
+      badge.textContent = "";
+      badge.hidden = true;
+      if (wireToggle) wireToggle.title = "Open Wire drawer (w)";
+    }
+  }
+
+  // ---------- Render Queue (§4.3) ----------
+  function renderQueue() {
+    var nav = $("queueCol");
+    nav.textContent = "";
+    var mob = $("mobileSelect");
+    mob.textContent = "";
+
+    var sections = [
+      { key: "needs_you", label: "Needs you", attn: true, collapsible: false },
+      { key: "in_progress", label: "In progress", attn: false, collapsible: false },
+      { key: "sent_back", label: "Sent back", attn: false, collapsible: false },
+      { key: "done", label: "Done", attn: false, collapsible: true },
+      { key: "archived", label: "Archived", attn: false, collapsible: true }
+    ];
+
+    var ph = el("option", null, "Choose a task…"); ph.value = "";
+    if (!state.selectedTask) ph.selected = true;
+    mob.appendChild(ph);
+
+    sections.forEach(function (sec) {
+      var list = state.tasks.filter(function (t) { return t.state === sec.key; });
+      if (!list.length) return;
+
+      var og = el("optgroup"); og.label = sec.label.toUpperCase() + " (" + list.length + ")";
+      list.forEach(function (t) {
+        var opt = el("option", null, t.id + " — " + t.title);
+        opt.value = t.id; if (t.id === state.selectedTask) opt.selected = true;
+        og.appendChild(opt);
+      });
+      mob.appendChild(og);
+
+      var wrap = el("section", "q-section");
+      var collapsed = !!state.collapsedSections[sec.key];
+      var head = el("button", "q-sec-head" + (sec.attn ? " attn" : "") + (sec.collapsible ? " collapsible" : ""));
+      head.type = "button";
+      head.appendChild(el("span", null, sec.label + " · " + list.length));
+      if (sec.collapsible) {
+        head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        head.appendChild(el("span", null, collapsed ? "▸" : "▾"));
+        head.addEventListener("click", function () { state.collapsedSections[sec.key] = !state.collapsedSections[sec.key]; renderQueue(); });
+      } else { head.disabled = true; head.style.opacity = "1"; head.style.cursor = "default"; }
+      wrap.appendChild(head);
+
+      if (!collapsed) {
+        var ul = el("ul", "q-list");
+        list.forEach(function (t) {
+          var li = el("li", "q-item");
+          var btn = el("button", "q-btn state-" + t.state);
+          btn.type = "button";
+          btn.setAttribute("data-task-id", t.id);
+          if (t.id === state.selectedTask) btn.setAttribute("aria-current", "true");
+
+          var top = el("div", "q-top");
+          top.appendChild(el("span", "q-id", t.id));
+          top.appendChild(el("span", "q-time", relTime(t.last_updated)));
+          btn.appendChild(top);
+          btn.appendChild(el("p", "q-title", t.title));
+
+          if (t.state === "in_progress") {
+            var turn = el("div", "q-turn");
+            var tk = t.running ? t.running.actor : t.turn;
+            turn.appendChild(makeActorIcon(tk));
+            turn.appendChild(document.createTextNode("With " + actorName(tk) + " · " + (t.running ? (ROLE_VERB[tk] || "working") : "queued")));
+            if (t.running && t.running.since) {
+              var tm = el("span", "timer", " " + mmss(t.running.since));
+              tm.setAttribute("data-since", t.running.since);
+              tm.style.fontFamily = "var(--mono)"; tm.style.fontSize = "12px";
+              turn.appendChild(tm);
+            }
+            btn.appendChild(turn);
+          } else {
+            var sub = el("div", "q-sub");
+            function addSub(text, cls) {
+              if (sub.childNodes.length) sub.appendChild(el("span", null, "·"));
+              sub.appendChild(el("span", cls || null, text));
+            }
+            if (t.round) addSub("R" + t.round);
+            if (t.review && t.review.verdict) {
+              var c = t.review.counts || {};
+              var rvTxt = t.review.verdict === "accept" ? "Ada ✓ accept"
+                : (t.review.verdict === "reject" ? "Ada ✕ reject" : ("Ada ↺ " + (c.major || 0) + "·" + (c.minor || 0)));
+              addSub(rvTxt, t.review.verdict === "accept" ? "s-pass" : "s-fail");
+            }
+            if (t.draft && t.draft.words) {
+              var cap = t.brief && t.brief.word_limit;
+              addSub(cap ? (t.draft.words + "/" + cap) : (t.draft.words + "w"), (cap && t.draft.words > cap) ? "s-fail" : null);
+            }
+            if (t.lint && t.lint.status !== "none") {
+              addSub(t.lint.status === "pass" ? "lint ✓" : ("lint ✕ " + t.lint.errors.length), t.lint.status === "pass" ? "s-pass" : "s-fail");
+            }
+            if (t.brief && t.brief.project) addSub(t.brief.project_label || t.brief.project.toUpperCase(), "s-prog");
+            if (t.brief && t.brief.quality_bar === "good") addSub("good");
+            btn.appendChild(sub);
+          }
+          btn.addEventListener("click", function () { selectTask(t.id); });
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+        wrap.appendChild(ul);
+      }
+      nav.appendChild(wrap);
+    });
+  }
+
+  function selectTask(id) {
+    if (!id) { state.selectedTask = null; state.sheetSig = null; renderAll(true); return; }
+    var changed = state.selectedTask !== id;
+    state.selectedTask = id;
+    if (changed) {
+      state.viewingFile = null;
+      state.selectedDraftFile = null;
+      state.diffMode = false;
+      state.rawReview = false;
+      state.notesOpen = false;
+      state.reopenOpen = false;
+      state.compTaskDetached = false;
+      var t = getTask(id);
+      if (!t || t.state !== "needs_you") closeNotePad();
+      state.wireFilter = "task";
+      state.sheetSig = null;
+    }
+    renderAll(changed);
+  }
+
+  // ---------- Submit Mark (shared by bottom bar, side pad, and reopen box) ----------
+  function submitMark(t, verdict, noteText) {
+    if (state.deciding) return;
+    var note = String(noteText || "").trim();
+    if (verdict === "iterate" && !note) {
+      showToast("Add a note so the desk knows what to change.", { err: true });
+      return;
+    }
+    state.deciding = true;
+    postDecisionApi(t.id, verdict, note)
+      .then(function (data) {
+        state.deciding = false;
+        setDraftNote(t.id, "");
+        state.reopenOpen = false;
+        closeNotePad();
+        if (verdict === "accept") {
+          showToast("Accepted. " + t.id + " is done.");
+        } else {
+          var nItems = countNoteItems(note);
+          var evId = data.event ? data.event.id : "?";
+          var coordNm = actorName("coordinator");
+          showToast("Sent back with " + nItems + " note" + (nItems === 1 ? "" : "s") + ". " + coordNm + " picks it up on the next routing pass.", {
+            copyText: coordNm + ": dele on " + t.id + " is on the wire (#" + evId + ")"
+          });
+        }
+        state.sheetSig = null;
+        return fetchState();
+      })
+      .catch(function (err) {
+        state.deciding = false;
+        showToast("Mark failed: " + err.message, { err: true });
+      });
+  }
+
+  // ---------- Side-by-Side Full-Height Margin Note Pad ----------
+  function openNotePad() {
+    var t = getTask(state.selectedTask);
+    if (!t || t.state !== "needs_you") return;
+    if (state.wireDrawerOpen) closeWireDrawer();
+    state.padOpen = true;
+    document.body.classList.add("pad-open");
+    renderNotePad();
+    var pta = $("notepadTextarea");
+    if (pta) { pta.focus(); pta.selectionStart = pta.selectionEnd = pta.value.length; }
+  }
+  function closeNotePad() {
+    if (!state.padOpen) return;
+    state.padOpen = false;
+    document.body.classList.remove("pad-open");
+    var t = getTask(state.selectedTask);
+    var bta = $("markNote");
+    if (t && bta) {
+      bta.value = getDraftNote(t.id);
+      autoGrow(bta);
+      bta.dispatchEvent(new Event("input"));
+    }
+  }
+  function renderNotePad() {
+    var col = $("notepadCol");
+    col.textContent = "";
+    var t = getTask(state.selectedTask);
+    if (!t || t.state !== "needs_you") return;
+
+    var head = el("div", "notepad-head");
+    var title = el("h2", "notepad-title");
+    title.appendChild(document.createTextNode("Margin note"));
+    var cnt = el("span", "notepad-count", "");
+    title.appendChild(cnt);
+    head.appendChild(title);
+
+    var closeBtn = el("button", "ui-btn", "⤡ Dock");
+    closeBtn.type = "button";
+    closeBtn.title = "Return note to bottom bar (Esc)";
+    closeBtn.addEventListener("click", closeNotePad);
+    head.appendChild(closeBtn);
+    col.appendChild(head);
+
+    var body = el("div", "notepad-body");
+    body.appendChild(el("p", "notepad-tip", "Highlight any line in the draft to quote it directly into your notes."));
+    var ta = el("textarea", "notepad-textarea");
+    ta.id = "notepadTextarea";
+    ta.placeholder = "- First point…\n- Second point…";
+    ta.value = getDraftNote(t.id);
+    body.appendChild(ta);
+    col.appendChild(body);
+
+    var foot = el("div", "notepad-foot");
+    var hint = el("p", "mark-hint", "Add a note so Lyra knows what to change.");
+    foot.appendChild(hint);
+    var btns = el("div", "mark-btns");
+    var btnStet = el("button", "btn-stet"); btnStet.type = "button";
+    btnStet.innerHTML = KIND_ICONS["mark-stet"].svg + '<span>Accept · stet</span>';
+    var btnDele = el("button", "btn-dele"); btnDele.type = "button";
+    btnDele.innerHTML = KIND_ICONS["mark-dele"].svg + '<span>Send back · dele</span>';
+
+    function sync() {
+      var val = ta.value;
+      setDraftNote(t.id, val);
+      var n = countNoteItems(val);
+      cnt.textContent = n ? ("· " + n + (n === 1 ? " line" : " lines")) : "";
+      var empty = !val.trim();
+      btnDele.disabled = empty;
+      hint.style.display = empty ? "" : "none";
+    }
+    sync();
+    ta.addEventListener("input", sync);
+    btnStet.addEventListener("click", function () { submitMark(t, "accept", ta.value); });
+    btnDele.addEventListener("click", function () { submitMark(t, "iterate", ta.value); });
+    btns.appendChild(btnStet); btns.appendChild(btnDele);
+    foot.appendChild(btns); col.appendChild(foot);
+  }
+
+  // ---------- Local Slot Renderers (preserve scroll, load artifacts lazily) ----------
+  function renderDraftSlot(t) {
+    var slot = $("draftSlot");
+    if (!slot) return;
+    var scEl = $("sheetCol").querySelector(".sheet-scroll");
+    var keepScroll = scEl ? scEl.scrollTop : 0;
+    var oldH = slot.offsetHeight;
+    if (oldH > 0) slot.style.minHeight = oldH + "px";
+    slot.textContent = "";
+    function finishDraftSwap() {
+      slot.style.minHeight = "";
+      if (scEl && keepScroll > 0) scEl.scrollTop = keepScroll;
+    }
+    var draftFiles = (t.files_grouped && t.files_grouped.draft) || [];
+    var researchFiles = (t.files_grouped && t.files_grouped.research) || [];
+    var proofFiles = draftFiles.length ? draftFiles : researchFiles;
+    var proofIsResearch = !draftFiles.length && researchFiles.length > 0;
+
+    if (state.viewingFile && state.viewingFile.taskId === t.id) {
+      var fname = state.viewingFile.file;
+      var vbar = el("div", "viewing-bar");
+      vbar.appendChild(el("span", null, "Viewing " + fname));
+      var backBtn = el("button", "ui-btn", proofIsResearch ? "← Back to research" : "← Back to draft");
+      backBtn.type = "button";
+      backBtn.addEventListener("click", function () { state.viewingFile = null; renderDraftSlot(t); });
+      vbar.appendChild(backBtn);
+      slot.appendChild(vbar);
+
+      var prose = el("div", "draft-prose");
+      prose.appendChild(el("p", null, "Loading " + fname + "…"));
+      slot.appendChild(prose);
+
+      fetchArtifact(t.id, fname).then(function (data) {
+        if (!state.viewingFile || state.viewingFile.file !== fname || state.selectedTask !== t.id) return;
+        prose.textContent = "";
+        if (data.kind === "markdown") prose.appendChild(renderMarkdown(data.text));
+        else if (data.kind === "json") {
+          var parsed = null;
+          try { parsed = JSON.parse(data.text); } catch (e) {}
+          if (parsed && typeof parsed.verdict === "string" && Array.isArray(parsed.issues)) {
+            prose.appendChild(renderCompactReview(parsed, data.text, t.review ? t.review.version : t.round, true));
+          } else {
+            prose.appendChild(preBlock(parsed ? JSON.stringify(parsed, null, 2) : data.text));
+          }
+        } else {
+          prose.appendChild(preBlock(data.text));
+        }
+        finishDraftSwap();
+      }).catch(function (err) {
+        prose.textContent = "";
+        prose.appendChild(el("p", null, "Could not load " + fname + ": " + err.message));
+        finishDraftSwap();
+      });
+      return;
+    }
+
+    if (proofFiles.length) {
+      var activeFile = (state.selectedDraftFile && proofFiles.indexOf(state.selectedDraftFile) !== -1)
+        ? state.selectedDraftFile : proofFiles[proofFiles.length - 1];
+      var activeIdx = proofFiles.indexOf(activeFile);
+      var prevFile = activeIdx > 0 ? proofFiles[activeIdx - 1] : null;
+
+      var dtb = el("div", "draft-toolbar");
+      var vpil = el("div", "ver-pills");
+      function shortVerLabel(fn) {
+        if (fn === "research-memo.md") return "memo v1";
+        if (fn.indexOf("research-memo-") === 0) return "memo " + fn.replace(/^research-memo-/, "").replace(/\.md$/, "");
+        return fn.replace(/^draft-/, "").replace(/\.md$/, "");
+      }
+      proofFiles.forEach(function (df, idx) {
+        var isCur = idx === proofFiles.length - 1;
+        var vlbl = shortVerLabel(df) + (isCur ? "●" : "");
+        var vb = el("button", "ver-btn" + (df === activeFile ? " active" : ""), vlbl);
+        vb.type = "button";
+        vb.addEventListener("click", function () {
+          state.selectedDraftFile = df;
+          state.diffMode = false;
+          renderDraftSlot(t);
+        });
+        vpil.appendChild(vb);
+      });
+      dtb.appendChild(vpil);
+
+      if (prevFile) {
+        var diffBtn = el("button", "ui-btn" + (state.diffMode ? " active" : ""),
+          state.diffMode ? "Showing diff vs " + shortVerLabel(prevFile) : "Diff vs " + shortVerLabel(prevFile));
+        diffBtn.type = "button";
+        diffBtn.title = "Toggle formatted word diff (d)";
+        diffBtn.addEventListener("click", function () {
+          state.diffMode = !state.diffMode;
+          renderDraftSlot(t);
+        });
+        dtb.appendChild(diffBtn);
+      }
+      slot.appendChild(dtb);
+
+      var proseBox = el("div", "draft-prose");
+      proseBox.id = "draftProse";
+      proseBox.appendChild(el("p", null, "Loading " + activeFile + "…"));
+      slot.appendChild(proseBox);
+
+      if (state.diffMode && prevFile) {
+        Promise.all([fetchArtifact(t.id, prevFile), fetchArtifact(t.id, activeFile)]).then(function (pair) {
+          if (state.selectedTask !== t.id || !state.diffMode) return;
+          proseBox.textContent = "";
+          proseBox.appendChild(renderMarkdownDiff(pair[0].text, pair[1].text));
+          finishDraftSwap();
+        }).catch(function (err) {
+          proseBox.textContent = "";
+          proseBox.appendChild(el("p", null, "Could not load diff: " + err.message));
+          finishDraftSwap();
+        });
+      } else {
+        fetchArtifact(t.id, activeFile).then(function (data) {
+          if (state.selectedTask !== t.id || state.diffMode) return;
+          proseBox.textContent = "";
+          proseBox.appendChild(renderMarkdown(data.text));
+          finishDraftSwap();
+        }).catch(function (err) {
+          proseBox.textContent = "";
+          proseBox.appendChild(el("p", null, "Could not load " + activeFile + ": " + err.message));
+          finishDraftSwap();
+        });
+      }
+    } else if (t.files_grouped && t.files_grouped.brief && t.files_grouped.brief.length) {
+      slot.appendChild(el("p", "sec-label", "Brief (no draft yet)"));
+      var bp = el("div", "draft-prose");
+      bp.appendChild(el("p", null, "Loading brief…"));
+      slot.appendChild(bp);
+      fetchArtifact(t.id, "brief.md").then(function (data) {
+        if (state.selectedTask !== t.id) return;
+        bp.textContent = "";
+        bp.appendChild(renderMarkdown(data.text));
+      }).catch(function () {});
+    }
+  }
+
+  function renderCompactReview(revObj, rawText, roundNum, standalone) {
+    var wrap = el("div");
+    var issues = Array.isArray(revObj.issues) ? revObj.issues : [];
+    var counts = { blocker: 0, major: 0, minor: 0 };
+    issues.forEach(function (x) { var s = String((x && x.severity) || "").toLowerCase(); if (counts[s] !== undefined) counts[s]++; });
+
+    var fHead = el("div", "sec-head");
+    fHead.appendChild(el("span", "sec-label",
+      "Findings" + (roundNum ? " · round " + roundNum : "") +
+      (counts.blocker ? (" · " + counts.blocker + " blocker") : "") +
+      " · " + counts.major + " major · " + counts.minor + " minor"));
+    var showRaw = standalone ? false : state.rawReview;
+    var rawBtn = el("button", "ui-btn", showRaw ? "Findings view" : "Raw JSON");
+    rawBtn.type = "button";
+    var bodyHost = el("div");
+    function drawBody(isRaw) {
+      bodyHost.textContent = "";
+      rawBtn.textContent = isRaw ? "Findings view" : "Raw JSON";
+      if (isRaw) {
+        var pre = preBlock(rawText);
+        pre.style.fontSize = "12.5px";
+        bodyHost.appendChild(pre);
+        return;
+      }
+      if (revObj.summary) bodyHost.appendChild(el("p", "rv-summary", revObj.summary));
+      if (!issues.length) {
+        bodyHost.appendChild(el("p", "rv-summary", "No findings opened."));
+      } else {
+        var flist = el("div", "finding-list");
+        var rank = { blocker: 0, major: 1, minor: 2 };
+        issues.slice().sort(function (a, b) {
+          return (rank[String(a.severity || "").toLowerCase()] ?? 3) - (rank[String(b.severity || "").toLowerCase()] ?? 3);
+        }).forEach(function (iss) {
+          var sev = String(iss.severity || "minor").toLowerCase();
+          var item = el("div", "finding-item");
+          var fbtn = el("button", "finding-head"); fbtn.type = "button";
+          fbtn.appendChild(el("span", "sev-chip " + sev, sev));
+          if (iss.dimension) fbtn.appendChild(el("span", "f-dim", String(iss.dimension)));
+          if (iss.location) fbtn.appendChild(el("span", "f-loc", String(iss.location)));
+          fbtn.appendChild(el("span", "f-sum", String(iss.finding || "").split(/(?<=[.!?])\s/)[0]));
+          var ch = el("span", "f-chev", "▸"); fbtn.appendChild(ch);
+
+          var fbody = el("div", "finding-body"); fbody.hidden = true;
+          if (iss.finding) { var p1 = el("p", "f-kv"); p1.appendChild(el("strong", null, "Finding")); p1.appendChild(document.createTextNode(String(iss.finding))); fbody.appendChild(p1); }
+          if (iss.evidence) { var p2 = el("p", "f-kv"); p2.appendChild(el("strong", null, "Evidence")); p2.appendChild(document.createTextNode(String(iss.evidence))); fbody.appendChild(p2); }
+          if (iss.suggested_change) { var p3 = el("p", "f-kv"); p3.appendChild(el("strong", null, "Suggested change")); p3.appendChild(document.createTextNode(String(iss.suggested_change))); fbody.appendChild(p3); }
+          fbtn.addEventListener("click", function () { fbody.hidden = !fbody.hidden; ch.textContent = fbody.hidden ? "▸" : "▾"; });
+          item.appendChild(fbtn); item.appendChild(fbody); flist.appendChild(item);
+        });
+        bodyHost.appendChild(flist);
+      }
+
+      if (revObj.verification_notes) {
+        var vd = el("div", "sub-disclosure");
+        var vt = el("button", "sec-toggle", "Verification notes ▸"); vt.type = "button";
+        var vtxt = Array.isArray(revObj.verification_notes) ? revObj.verification_notes.join("\n\n") : String(revObj.verification_notes);
+        var vb = el("div", "sub-body", vtxt); vb.hidden = true;
+        vt.addEventListener("click", function () { vb.hidden = !vb.hidden; vt.textContent = "Verification notes " + (vb.hidden ? "▸" : "▾"); });
+        vd.appendChild(vt); vd.appendChild(vb); bodyHost.appendChild(vd);
+      }
+      var oq = revObj.outstanding_questions;
+      if (oq && (Array.isArray(oq) ? oq.length : String(oq).trim())) {
+        var oqList = Array.isArray(oq) ? oq : [String(oq)];
+        var qd = el("div", "sub-disclosure");
+        var qt = el("button", "sec-toggle"); qt.type = "button";
+        qt.appendChild(document.createTextNode("Outstanding questions "));
+        qt.appendChild(el("span", "soft-chip attn", String(oqList.length)));
+        var qch = el("span", null, " ▸"); qt.appendChild(qch);
+        var qb = el("div", "sub-body"); qb.hidden = true;
+        var ol = el("ol");
+        oqList.forEach(function (q) { ol.appendChild(el("li", null, String(q))); });
+        qb.appendChild(ol);
+        qt.addEventListener("click", function () { qb.hidden = !qb.hidden; qch.textContent = qb.hidden ? " ▸" : " ▾"; });
+        qd.appendChild(qt); qd.appendChild(qb); bodyHost.appendChild(qd);
+      }
+    }
+    rawBtn.addEventListener("click", function () {
+      if (!standalone) state.rawReview = !state.rawReview;
+      showRaw = standalone ? !showRaw : state.rawReview;
+      drawBody(showRaw);
+    });
+    fHead.appendChild(rawBtn);
+    wrap.appendChild(fHead);
+    drawBody(showRaw);
+    wrap.appendChild(bodyHost);
+    return wrap;
+  }
+
+  function renderFindingsSlot(t) {
+    var fSec = $("findingsSec");
+    if (!fSec) return;
+    fSec.textContent = "";
+    if (!t.review || !t.review.file) { fSec.style.display = "none"; return; }
+    fSec.style.display = "";
+    fSec.appendChild(el("p", "rv-summary", "Loading Ada's review…"));
+    fetchArtifact(t.id, t.review.file).then(function (data) {
+      if (state.selectedTask !== t.id) return;
+      fSec.textContent = "";
+      var parsed = null;
+      try { parsed = JSON.parse(data.text); } catch (e) {}
+      if (parsed) fSec.appendChild(renderCompactReview(parsed, data.text, t.review.version || t.round, false));
+      else fSec.appendChild(preBlock(data.text));
+    }).catch(function () { fSec.style.display = "none"; });
+  }
+
+  // ---------- Render Proof Sheet (§5) ----------
+  function computeSheetSig(t) {
+    if (!t) return "empty|" + (state.actors.writer ? state.actors.writer.state : "") + "|" + state.focusMode;
+    var r = t.review || {}, d = t.decision || {}, dr = t.draft || {};
+    return [
+      t.id, t.title, t.state, t.stage, t.turn || "", t.round, t.archived ? "1" : "0",
+      t.last_updated || "", dr.file || "", dr.words || 0,
+      t.lint ? t.lint.status : "", r.verdict || "", r.version || 0,
+      d.verdict || "", d.ts || "", (t.files || []).join(","),
+      state.focusMode ? "F" : "N", state.reopenOpen ? "R" : "0"
+    ].join("|");
+  }
+
+  function renderSheet(resetScroll) {
+    var t = getTask(state.selectedTask);
+    var sig = computeSheetSig(t);
+    if (!resetScroll && sig === state.sheetSig) return;
+    state.sheetSig = sig;
+
+    var col = $("sheetCol");
+    var existingScroll = col.querySelector(".sheet-scroll");
+    var savedTop = (!resetScroll && existingScroll) ? existingScroll.scrollTop : 0;
+    col.textContent = "";
+
+    if (!t) {
+      var sc = el("div", "sheet-scroll");
+      var card = el("div", "empty-card");
+      card.appendChild(el("h2", null, "Nothing needs you. ✓"));
+      var runningActor = Object.values(state.actors || {}).find(function (a) { return a.state === "running"; });
+      var latestEv = state.events.length ? state.events[state.events.length - 1] : null;
+      var msg = runningActor
+        ? (runningActor.name + " is " + (ROLE_VERB[runningActor.key] || "working") + " " + (runningActor.task_id || "") + " · " + mmss(runningActor.ts))
+        : (latestEv ? ("Quiet since " + shortDate(latestEv.ts) + ". Pick any task in the queue to inspect its proof or history.") : "Quiet on the desk.");
+      card.appendChild(el("p", null, msg));
+      sc.appendChild(card); col.appendChild(sc); return;
+    }
+
+    var scroll = el("div", "sheet-scroll");
+
+    // 5.1 Sticky Header
+    var header = el("div", "sheet-header");
+    var hi = el("div", "sheet-header-inner");
+
+    var mrow = el("div", "sh-meta-row");
+    var meta = el("div", "sh-meta");
+    function addMeta(txt, cls) {
+      if (meta.childNodes.length) meta.appendChild(el("span", null, "·"));
+      meta.appendChild(el("span", cls || null, txt));
+    }
+    addMeta(t.id);
+    if (t.brief && t.brief.type) addMeta(t.brief.type);
+    if (t.brief && t.brief.word_limit) addMeta(t.brief.word_limit + "w cap");
+    if (t.brief && t.brief.quality_bar) addMeta("bar: " + t.brief.quality_bar);
+    if (t.brief && t.brief.project) addMeta(t.brief.project_label || t.brief.project.toUpperCase(), "m-proj");
+    if (t.brief && t.brief.target) {
+      var tBase = t.brief.target.split("/").pop() || t.brief.target;
+      if (meta.childNodes.length) meta.appendChild(el("span", null, "·"));
+      var tSpan = el("span", null, "→ " + tBase);
+      tSpan.title = "Export target after stet: " + t.brief.target;
+      meta.appendChild(tSpan);
+    }
+    mrow.appendChild(meta);
+
+    var actions = el("div", "sh-actions");
+    var focusBtn = el("button", "ui-btn" + (state.focusMode ? " active" : ""), state.focusMode ? "⤡ Exit focus" : "⤢ Focus");
+    focusBtn.type = "button"; focusBtn.title = "Toggle focus mode (f)";
+    focusBtn.addEventListener("click", toggleFocusMode);
+    actions.appendChild(focusBtn);
+
+    var moreBtn = el("button", "ui-btn", "⋯");
+    moreBtn.type = "button"; moreBtn.setAttribute("aria-label", "Task actions");
+    var menu = el("div", "overflow-menu"); menu.hidden = true;
+    var archBtn = el("button", null, t.archived ? "Unarchive task" : "Archive task"); archBtn.type = "button";
+    archBtn.addEventListener("click", function () {
+      menu.hidden = true;
+      postArchiveApi(t.id, !t.archived)
+        .then(function () { showToast((!t.archived ? "Archived " : "Unarchived ") + t.id + "."); state.sheetSig = null; return fetchState(); })
+        .catch(function (err) { showToast("Archive failed: " + err.message, { err: true }); });
+    });
+    menu.appendChild(archBtn);
+    var copyBtn = el("button", null, "Copy folder path (tasks/" + t.id + "/)"); copyBtn.type = "button";
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText("tasks/" + t.id + "/").catch(function () {});
+      menu.hidden = true; showToast("Copied tasks/" + t.id + "/");
+    });
+    menu.appendChild(copyBtn);
+    var wireBtn = el("button", null, "Show wire thread"); wireBtn.type = "button";
+    wireBtn.addEventListener("click", function () {
+      menu.hidden = true; state.wireFilter = "task";
+      if (state.padOpen) closeNotePad();
+      if (window.innerWidth < 1360 || state.focusMode) openWireDrawer();
+      renderWire(true);
+    });
+    menu.appendChild(wireBtn);
+    moreBtn.addEventListener("click", function (ev) { ev.stopPropagation(); menu.hidden = !menu.hidden; });
+    actions.appendChild(moreBtn); actions.appendChild(menu);
+    mrow.appendChild(actions);
+    hi.appendChild(mrow);
+
+    hi.appendChild(el("h2", "sh-title", t.title));
+
+    // Stage progress track with crisp 12px labels underneath
+    var stageIdx = STAGES.findIndex(function (s) { return s.key === t.stage; });
+    if (stageIdx < 0) stageIdx = 0;
+    var track = el("div", "stage-track");
+    STAGES.forEach(function (st, idx) {
+      var step = el("div", "st-step" + (idx < stageIdx ? " done" : "") + (idx === stageIdx ? (" now st-" + t.state) : ""));
+      step.appendChild(el("span", "st-bar"));
+      step.appendChild(el("span", "st-lbl", st.label));
+      track.appendChild(step);
+    });
+    hi.appendChild(track);
+    header.appendChild(hi);
+    scroll.appendChild(header);
+
+    var inner = el("div", "sheet-inner");
+
+    // 5.2 + 5.3 Unified Status Banner & Clickable Verdict Strip
+    var sline = el("div", "status-line " + t.state);
+    var smain = el("div", "sl-main");
+    var lintDet = el("div", "lint-detail"); lintDet.hidden = true;
+    var reopenBox = el("div", "reopen-box"); reopenBox.hidden = !state.reopenOpen;
+
+    if (t.state === "needs_you" || t.state === "done") {
+      if (t.state === "needs_you") {
+        smain.appendChild(el("strong", null, "Your call · Round " + (t.round || 1)));
+      } else {
+        smain.appendChild(el("strong", null, "Accepted · stet, " + shortDate(t.decision ? t.decision.ts : t.last_updated)));
+      }
+      if (t.review && t.review.verdict) {
+        var rvCls = t.review.verdict === "accept" ? "pass" : "fail";
+        var rvLbl = t.review.verdict === "accept" ? "Ada ✓ accept" : (t.review.verdict === "reject" ? "Ada ✕ reject" : "Ada ↺ revise");
+        var rvChip = el("button", "soft-chip sans clickable " + rvCls, rvLbl); rvChip.type = "button";
+        rvChip.addEventListener("click", function () { var f = $("findingsSec"); if (f) f.scrollIntoView({ behavior: "smooth" }); });
+        smain.appendChild(rvChip);
+
+        var c = t.review.counts || {};
+        var cntLbl = (c.blocker ? (c.blocker + " blocker · ") : "") + (c.major || 0) + " major · " + (c.minor || 0) + " minor";
+        var cntChip = el("button", "soft-chip clickable" + ((c.blocker || c.major) ? " fail" : ""), cntLbl); cntChip.type = "button";
+        cntChip.addEventListener("click", function () { var f = $("findingsSec"); if (f) f.scrollIntoView({ behavior: "smooth" }); });
+        smain.appendChild(cntChip);
+      }
+      if (t.draft && t.draft.words) {
+        var cap = t.brief && t.brief.word_limit;
+        var over = cap && t.draft.words > cap;
+        smain.appendChild(el("span", "soft-chip" + (over ? " fail" : ""), cap ? (t.draft.words + "/" + cap + " words") : (t.draft.words + " words")));
+      }
+      if (t.lint && t.lint.status !== "none") {
+        var lChip = el("button", "soft-chip clickable " + (t.lint.status === "pass" ? "pass" : "fail"),
+          t.lint.status === "pass" ? "lint ✓" : ("lint ✕ " + t.lint.errors.length));
+        lChip.type = "button";
+        lChip.addEventListener("click", function () { lintDet.hidden = !lintDet.hidden; });
+        smain.appendChild(lChip);
+        lintDet.textContent = (t.lint.errors.length ? t.lint.errors.join(" · ") : (t.lint.notes || ["All mechanical checks passed."]).join(" · "));
+      }
+      if (t.round) smain.appendChild(el("span", "soft-chip", "R" + t.round));
+      if (t.decision && t.decision.verdict === "iterate") {
+        var prevBtn = el("button", "soft-chip clickable", "prev: you ↺ dele (" + countNoteItems(t.decision.comment) + " notes)");
+        prevBtn.type = "button";
+        prevBtn.addEventListener("click", function () { var m = $("sinceMarkSec"); if (m) m.scrollIntoView({ behavior: "smooth" }); });
+        smain.appendChild(prevBtn);
+      }
+      sline.appendChild(smain);
+
+      if (t.state === "done") {
+        var reopenBtn = el("button", "ui-btn", "Reopen · send back"); reopenBtn.type = "button";
+        reopenBtn.addEventListener("click", function () {
+          state.reopenOpen = !state.reopenOpen;
+          reopenBox.hidden = !state.reopenOpen;
+          if (state.reopenOpen) { var rta = reopenBox.querySelector("textarea"); if (rta) rta.focus(); }
+        });
+        sline.appendChild(reopenBtn);
+
+        reopenBox.appendChild(el("span", "sec-label", "Reopen with margin note (required)"));
+        var rta = el("textarea", "mark-textarea");
+        rta.rows = 2; rta.placeholder = "Explain what needs another pass…";
+        reopenBox.appendChild(rta);
+        var racts = el("div", "reopen-actions");
+        var rcanc = el("button", "ui-btn", "Cancel"); rcanc.type = "button";
+        rcanc.addEventListener("click", function () { state.reopenOpen = false; reopenBox.hidden = true; });
+        var rsend = el("button", "btn-dele"); rsend.type = "button"; rsend.disabled = true;
+        rsend.innerHTML = KIND_ICONS["mark-dele"].svg + '<span>Send back · dele</span>';
+        rta.addEventListener("input", function () { rsend.disabled = !rta.value.trim(); autoGrow(rta); });
+        rsend.addEventListener("click", function () { submitMark(t, "iterate", rta.value); });
+        racts.appendChild(rcanc); racts.appendChild(rsend); reopenBox.appendChild(racts);
+      }
+    } else if (t.state === "in_progress") {
+      var act = t.running ? t.running.actor : t.turn;
+      smain.appendChild(el("strong", null, "With " + actorName(act) + " · " + (t.running ? (ROLE_VERB[act] || "working") : "queued") + (t.running ? " · " + mmss(t.running.since) : "")));
+      var waitMsg = (t.brief && t.brief.type === "research") ? ("You'll see it here when " + actorName("researcher") + "'s done.") : ("You'll see it here when " + actorName("editor") + "'s done.");
+      smain.appendChild(document.createTextNode(waitMsg));
+      sline.appendChild(smain);
+    } else if (t.state === "sent_back") {
+      var nCount = t.decision ? countNoteItems(t.decision.comment) : 0;
+      smain.appendChild(el("strong", null, "You sent this back " + relTime(t.last_updated) + " ago."));
+      smain.appendChild(document.createTextNode("Waiting on " + actorName("coordinator") + " to route it" + (nCount ? " (" + nCount + " notes)." : ".")));
+      sline.appendChild(smain);
+    } else if (t.state === "archived") {
+      smain.appendChild(document.createTextNode("Archived " + shortDate(t.last_updated) + ". Folder stays on disk."));
+      sline.appendChild(smain);
+      var unarch = el("button", "ui-btn", "Unarchive"); unarch.type = "button";
+      unarch.addEventListener("click", function () {
+        postArchiveApi(t.id, false)
+          .then(function () { showToast("Unarchived " + t.id + "."); state.sheetSig = null; return fetchState(); })
+          .catch(function (err) { showToast("Unarchive failed: " + err.message, { err: true }); });
+      });
+      sline.appendChild(unarch);
+    }
+    inner.appendChild(sline);
+    if (t.state === "done") inner.appendChild(reopenBox);
+    if (lintDet.textContent) inner.appendChild(lintDet);
+
+    // 5.4 Since your last mark (shows 1-line summary + unresolved items inline; full list on click)
+    var authorNotes = t.review && Array.isArray(t.review.author_notes) && t.review.author_notes.length ? t.review.author_notes : null;
+    var legacyPrev = (!authorNotes && t.decision && t.decision.verdict === "iterate" && t.decision.comment) ? t.decision.comment : null;
+    if (authorNotes || legacyPrev) {
+      var msb = el("div", "mark-summary-bar"); msb.id = "sinceMarkSec";
+      var resolvedN = authorNotes ? authorNotes.filter(function (x) { return x.status === "resolved"; }).length : 0;
+      var partialN = authorNotes ? authorNotes.filter(function (x) { return x.status === "partial"; }).length : 0;
+      var openN = authorNotes ? authorNotes.filter(function (x) { return x.status === "open"; }).length : 0;
+
+      var mtog = el("button", "msb-toggle"); mtog.type = "button";
+      var mleft = el("span", "msb-left");
+      mleft.appendChild(el("span", "msb-dot" + (openN ? " open" : (partialN ? " partial" : ""))));
+      var lblTxt = authorNotes
+        ? ("Since your last mark · " + resolvedN + " of " + authorNotes.length + " resolved" + (partialN ? (" · " + partialN + " partial") : "") + (openN ? (" · " + openN + " open") : ""))
+        : ("Since your last mark · " + countNoteItems(legacyPrev) + " notes");
+      mleft.appendChild(el("span", null, lblTxt));
+      mtog.appendChild(mleft);
+      var mchev = el("span", null, state.notesOpen ? "Hide all ▾" : "Show all ▸");
+      mtog.appendChild(mchev);
+      msb.appendChild(mtog);
+
+      // Always surface unresolved partial/open notes right underneath when collapsed!
+      var unresolvedPreview = el("ul", "notes-list");
+      var fullList = el("ul", "notes-list");
+      function buildNoteRow(item) {
+        var row = el("li", "note-row");
+        var sym = item.status === "resolved" ? "✓" : (item.status === "partial" ? "◐" : "✕");
+        row.appendChild(el("span", "note-st " + item.status, sym));
+        row.appendChild(el("span", "note-text", String(item.note || "")));
+        row.appendChild(el("span", "note-ada", item.comment ? ("Ada: " + item.comment) : ""));
+        return row;
+      }
+      if (authorNotes) {
+        authorNotes.forEach(function (item) {
+          fullList.appendChild(buildNoteRow(item));
+          if (item.status !== "resolved") unresolvedPreview.appendChild(buildNoteRow(item));
+        });
+      } else {
+        legacyPrev.split(/\n+/).map(function (s) { return s.replace(/^\s*(?:[-*]|\d+\.)\s*/, "").trim(); }).filter(Boolean).forEach(function (txt) {
+          var row = el("li", "note-row legacy");
+          row.appendChild(el("span", "note-st neutral", "·"));
+          row.appendChild(el("span", "note-text", txt));
+          fullList.appendChild(row);
+        });
+      }
+      fullList.hidden = !state.notesOpen;
+      unresolvedPreview.hidden = state.notesOpen || !unresolvedPreview.childNodes.length;
+      mtog.addEventListener("click", function () {
+        state.notesOpen = !state.notesOpen;
+        fullList.hidden = !state.notesOpen;
+        unresolvedPreview.hidden = state.notesOpen || !unresolvedPreview.childNodes.length;
+        mchev.textContent = state.notesOpen ? "Hide all ▾" : "Show all ▸";
+      });
+      msb.appendChild(unresolvedPreview);
+      msb.appendChild(fullList);
+      inner.appendChild(msb);
+    }
+
+    // 5.5 Draft Slot
+    var draftSec = el("section", "draft-sec"); draftSec.id = "draftSlot";
+    inner.appendChild(draftSec);
+
+    // 5.6 Findings Slot
+    var fSec = el("section", "sheet-sec"); fSec.id = "findingsSec";
+    inner.appendChild(fSec);
+
+    // 5.8 Version Rail
+    if (t.files_grouped) {
+      var frSec = el("section", "sheet-sec");
+      var frTog = el("button", "sec-toggle", "Files " + (state.filesOpen ? "▾" : "▸")); frTog.type = "button";
+      var rail = el("div", "vrail"); rail.hidden = !state.filesOpen;
+      [["Brief", t.files_grouped.brief], ["Research", t.files_grouped.research], ["Draft", t.files_grouped.draft],
+       ["Review", t.files_grouped.review], ["Decisions", t.files_grouped.decision], ["Other", t.files_grouped.other]
+      ].forEach(function (pair) {
+        if (!pair[1] || !pair[1].length) return;
+        rail.appendChild(el("span", "vrail-cat", pair[0]));
+        var row = el("div", "vrail-files");
+        pair[1].forEach(function (fname, idx) {
+          var isCur = idx === pair[1].length - 1;
+          var shortLbl = fname.replace(/^research-memo\.md$/, "v1").replace(/^research-memo-/, "").replace(/^draft-/, "")
+            .replace(/^editorial-review\.json$/, "current").replace(/^editorial-review-/, "")
+            .replace(/^decision\.md$/, "current").replace(/^decision-/, "").replace(/\.(md|json)$/, "");
+          if (pair[0] === "Brief") shortLbl = fname;
+          var fb = el("button", "vrail-btn" + (isCur ? " current" : ""), shortLbl + (isCur && pair[1].length > 1 ? "●" : ""));
+          fb.type = "button"; fb.title = fname;
+          fb.addEventListener("click", function () {
+            if (pair[0] === "Draft") { state.viewingFile = null; state.selectedDraftFile = fname; state.diffMode = false; }
+            else state.viewingFile = { taskId: t.id, file: fname };
+            renderDraftSlot(t);
+            $("draftSlot").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          row.appendChild(fb);
+        });
+        rail.appendChild(row);
+      });
+      frTog.addEventListener("click", function () {
+        state.filesOpen = !state.filesOpen; rail.hidden = !state.filesOpen;
+        frTog.textContent = "Files " + (state.filesOpen ? "▾" : "▸");
+      });
+      frSec.appendChild(frTog); frSec.appendChild(rail); inner.appendChild(frSec);
+    }
+
+    scroll.appendChild(inner);
+    col.appendChild(scroll);
+
+    renderDraftSlot(t);
+    renderFindingsSlot(t);
+
+    // 5.7 Slim Auto-Grow Mark Bar (needs_you only)
+    if (t.state === "needs_you") {
+      var bar = el("div", "mark-bar");
+      var bi = el("div", "mark-bar-inner");
+      var ta = el("textarea", "mark-textarea");
+      ta.id = "markNote"; ta.rows = 1;
+      ta.placeholder = "Write a margin note — or highlight any line in the draft to quote it…";
+      ta.value = getDraftNote(t.id);
+      bi.appendChild(ta);
+
+      var ctrl = el("div", "mark-controls");
+      var ltools = el("div", "mark-left-tools");
+      var expandBtn = el("button", "ui-btn", "⤢ Side note pad");
+      expandBtn.type = "button"; expandBtn.title = "Open full-height side-by-side margin note pad (n)";
+      expandBtn.addEventListener("click", openNotePad);
+      ltools.appendChild(expandBtn);
+
+      var hint = el("p", "mark-hint", "Add a note so Lyra knows what to change.");
+      ltools.appendChild(hint);
+      ctrl.appendChild(ltools);
+
+      var btns = el("div", "mark-btns");
+      var btnStet = el("button", "btn-stet"); btnStet.type = "button";
+      btnStet.innerHTML = KIND_ICONS["mark-stet"].svg + '<span>Accept · stet</span>';
+      var btnDele = el("button", "btn-dele"); btnDele.type = "button";
+      btnDele.innerHTML = KIND_ICONS["mark-dele"].svg + '<span>Send back · dele</span>';
+
+      function syncDele() {
+        var empty = !ta.value.trim();
+        btnDele.disabled = empty;
+        hint.style.display = empty ? "" : "none";
+      }
+      syncDele();
+      requestAnimationFrame(function () { autoGrow(ta); });
+      ta.addEventListener("input", function () { setDraftNote(t.id, ta.value); autoGrow(ta); syncDele(); });
+      // Deliberate: Cmd/Ctrl+Enter does nothing in margin note (§5.7)
+      ta.addEventListener("keydown", function (ev) { if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter") ev.preventDefault(); });
+      btnStet.addEventListener("click", function () { submitMark(t, "accept", ta.value); });
+      btnDele.addEventListener("click", function () { submitMark(t, "iterate", ta.value); });
+
+      btns.appendChild(btnStet); btns.appendChild(btnDele);
+      ctrl.appendChild(btns); bi.appendChild(ctrl); bar.appendChild(bi); col.appendChild(bar);
+    }
+
+    if (savedTop > 0) scroll.scrollTop = savedTop;
+  }
+
+  // ---------- Render Wire (§6) ----------
+  function renderWireLine(e, replies, extra, isThreadChild) {
+    var kind = inferKind(e);
+    var openAuthor = isOpenForAuthor(e, replies);
+    var isForAuthor = !isThreadChild && (actorKey(e.to) === "author" || openAuthor);
+    var wrap = el("article", "wire-line" + (isForAuthor ? " for-author" : "") + (isThreadChild ? " threaded" : ""));
+
+    var row1 = el("div", "wl-row1");
+    var overrideCls = ((kind === "question" || kind === "flag") && !openAuthor) ? "quiet" : null;
+    var kTitle = (KIND_ICONS[kind] || KIND_ICONS.note).label;
+    if (kind === "flag" && e.meta && e.meta.flag) kTitle = "Flag: " + e.meta.flag;
+    row1.appendChild(makeKindChip(kind, overrideCls, kTitle));
+
+    var actors = el("span", "wl-actors");
+    actors.appendChild(makeActorIcon(e.actor));
+    actors.appendChild(el("span", actorKey(e.actor) === "author" ? "a-name-author" : null, actorName(e.actor)));
+    if (e.to) {
+      actors.appendChild(el("span", "wl-arrow", "→"));
+      actors.appendChild(makeActorIcon(e.to));
+      actors.appendChild(el("span", actorKey(e.to) === "author" ? "a-name-author" : null, actorName(e.to)));
+    }
+    row1.appendChild(actors);
+    var tm = el("time", "wl-time", hhmm(e.ts));
+    tm.title = "#" + e.id + " · " + new Date(e.ts).toLocaleString();
+    row1.appendChild(tm);
+    wrap.appendChild(row1);
+
+    var sb = deriveSummaryAndBody(e);
+    var row2 = el("div", "wl-row2");
+    var sumWrap = el("div", "wl-summary-wrap");
+    var sumEl = el(sb.body ? "button" : "span", "wl-summary" + (sb.body ? " clickable" : ""), sb.summary);
+    if (sb.body) sumEl.type = "button";
+    sumEl.title = sb.summary;
+    sumWrap.appendChild(sumEl);
+
+    var metaParts = el("div", "wl-meta-inline");
+    var m = e.meta || {};
+    function addMeta(txt, cls) {
+      if (metaParts.childNodes.length) metaParts.appendChild(el("span", null, "·"));
+      metaParts.appendChild(el("span", cls || null, txt));
+    }
+    if (m.flag) addMeta("flag: " + m.flag, openAuthor ? "m-attn" : null);
+    if (m.basis) addMeta("basis: " + m.basis);
+    if (m.words) addMeta(m.cap ? (m.words + "/" + m.cap) : (m.words + "w"));
+    if (m.lint) addMeta(m.lint === "pass" ? "lint ✓" : "lint ✕", m.lint === "pass" ? "m-pass" : "m-fail");
+    var dur = m.duration_s || (extra && extra.duration);
+    if (dur) addMeta(fmtDuration(dur));
+    if ((kind === "question" || kind === "flag") && replies && replies.length) addMeta("✓ answered", "m-pass");
+    var fileRef = m.artifact || (extra && extra.artifact);
+    if (fileRef && e.task_id) {
+      if (metaParts.childNodes.length) metaParts.appendChild(el("span", null, "·"));
+      var fc = el("button", "wl-file-link", fileRef); fc.type = "button";
+      fc.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var sameTask = state.selectedTask === e.task_id;
+        state.selectedTask = e.task_id;
+        state.viewingFile = { taskId: e.task_id, file: fileRef };
+        if (state.wireDrawerOpen) closeWireDrawer();
+        if (sameTask) renderDraftSlot(getTask(e.task_id));
+        else { state.sheetSig = null; renderAll(true); }
+      });
+      metaParts.appendChild(fc);
+    }
+    if (metaParts.childNodes.length) sumWrap.appendChild(metaParts);
+    row2.appendChild(sumWrap);
+
+    var bodyEl = null;
+    if (sb.body) {
+      var chev = el("button", "wl-chev", "▸"); chev.type = "button"; chev.setAttribute("aria-label", "Expand message");
+      bodyEl = el("div", "wl-body", sb.body); bodyEl.hidden = true;
+      var toggle = function () { bodyEl.hidden = !bodyEl.hidden; chev.textContent = bodyEl.hidden ? "▸" : "▾"; };
+      sumEl.addEventListener("click", toggle); chev.addEventListener("click", toggle);
+      row2.appendChild(chev);
+    }
+    wrap.appendChild(row2);
+    if (bodyEl) wrap.appendChild(bodyEl);
+
+    if (openAuthor) {
+      var actRow = el("div", "wl-actions");
+      var repBtn = el("button", "ui-btn", "Reply"); repBtn.type = "button";
+      repBtn.addEventListener("click", function () { startReply(e); });
+      actRow.appendChild(repBtn); wrap.appendChild(actRow);
+    }
+
+    var frag = document.createDocumentFragment();
+    frag.appendChild(wrap);
+    if (replies && replies.length) replies.forEach(function (ans) { frag.appendChild(renderWireLine(ans, [], null, true)); });
+    return frag;
+  }
+
+  function renderWire(force) {
+    var replies = findRepliesMap();
+    var forYouEvents = state.events.filter(function (e) {
+      if (actorKey(e.to) === "author" || e.type === "flag" || e.type === "call") return true;
+      if (inferKind(e).indexOf("verdict-") === 0) { var t = getTask(e.task_id); return t && t.state === "needs_you"; }
+      return false;
+    });
+    $("wfForYou").textContent = "For you (" + forYouEvents.length + ")";
+    $("wfTask").disabled = !state.selectedTask;
+    if (!state.selectedTask && state.wireFilter === "task") state.wireFilter = "all";
+
+    document.querySelectorAll("[data-wfilter]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-wfilter") === state.wireFilter ? "true" : "false");
+    });
+
+    // Composer task chip
+    var chip = $("compTaskChip");
+    if (state.selectedTask && !state.compTaskDetached) { chip.hidden = false; $("compTaskName").textContent = state.selectedTask; }
+    else chip.hidden = true;
+
+    var filtered = state.wireFilter === "for_you" ? forYouEvents
+      : (state.wireFilter === "task" && state.selectedTask ? state.events.filter(function (e) { return e.task_id === state.selectedTask; }) : state.events);
+
+    var sig = state.wireFilter + "|" + (state.selectedTask || "*") + "|" + filtered.map(function (e) { return e.id; }).join(",");
+    if (!force && sig === state.wireSig) return;
+    state.wireSig = sig;
+
+    var feed = $("wireFeed");
+    var wasNearBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 40;
+    var keepTop = feed.scrollTop;
+    feed.textContent = "";
+
+    var folded = foldEvents(filtered, replies);
+    if (!folded.length) {
+      var emp = el("p", null, "Nothing on the wire for this filter."); emp.style.padding = "20px 14px"; emp.style.color = "var(--quiet)";
+      feed.appendChild(emp); return;
+    }
+
+    if (state.wireFilter === "task" && state.selectedTask) {
+      var rounds = [], cur = { num: 1, items: [] };
+      folded.forEach(function (it) {
+        var e = it.event || (it.items && it.items[0].event);
+        if (cur.items.length > 0 && e && e.type === "handoff" && actorKey(e.actor) === "coordinator" && /Round \d/i.test(e.summary || e.content || "")) {
+          rounds.push(cur); cur = { num: rounds.length + 1, items: [it] }; return;
+        }
+        cur.items.push(it);
+        if (e && e.type === "decision" && actorKey(e.actor) === "author" && /iterate/i.test(String((e.meta && e.meta.verdict) || e.content))) {
+          rounds.push(cur); cur = { num: rounds.length + 1, items: [] };
+        }
+      });
+      if (cur.items.length) rounds.push(cur);
+
+      var lastDay = "";
+      rounds.forEach(function (r, idx) {
+        var isLast = idx === rounds.length - 1, collapsed = !isLast && rounds.length > 1;
+        var container = el("div");
+        var rhead = el("button", "round-head"); rhead.type = "button";
+        rhead.textContent = "Round " + r.num + " · " + r.items.length + " event" + (r.items.length === 1 ? "" : "s") + (collapsed ? " ▸" : " ▾");
+        var rbody = el("div"); rbody.hidden = collapsed;
+        rhead.addEventListener("click", function () {
+          rbody.hidden = !rbody.hidden;
+          rhead.textContent = "Round " + r.num + " · " + r.items.length + " event" + (r.items.length === 1 ? "" : "s") + (rbody.hidden ? " ▸" : " ▾");
+        });
+        r.items.forEach(function (it) {
+          var ts = it.ts || (it.event && it.event.ts), dl = dayLabel(ts);
+          if (dl && dl !== lastDay) { rbody.appendChild(el("div", "day-sep", dl)); lastDay = dl; }
+          appendFoldedItem(rbody, it);
+        });
+        container.appendChild(rhead); container.appendChild(rbody); feed.appendChild(container);
+      });
+    } else {
+      var lastDay2 = "", lastTask = "__none__";
+      folded.forEach(function (it) {
+        var e = it.event || (it.items && it.items[0].event), ts = it.ts || (e && e.ts), dl = dayLabel(ts);
+        if (dl && dl !== lastDay2) { feed.appendChild(el("div", "day-sep", dl)); lastDay2 = dl; lastTask = "__none__"; }
+        var tid = e ? (e.task_id || null) : null;
+        if (state.wireFilter === "all" && tid && tid !== lastTask) {
+          lastTask = tid; var tObj = getTask(tid);
+          var tsep = el("button", "task-sep"); tsep.type = "button";
+          tsep.appendChild(el("span", null, tid));
+          if (tObj) tsep.appendChild(el("span", "ts-title", "· " + tObj.title));
+          tsep.addEventListener("click", function () { selectTask(tid); });
+          feed.appendChild(tsep);
+        }
+        appendFoldedItem(feed, it);
+      });
+    }
+
+    if (wasNearBottom) feed.scrollTop = feed.scrollHeight;
+    else feed.scrollTop = keepTop;
+  }
+
+  function appendFoldedItem(parent, it) {
+    if (it.kind === "line") parent.appendChild(renderWireLine(it.event, it.replies, it.extra, false));
+    else if (it.kind === "live") {
+      var e = it.event, row = el("div", "wire-receipt live");
+      row.appendChild(el("span", "rdot")); row.appendChild(makeActorIcon(e.actor));
+      row.appendChild(document.createTextNode(actorName(e.actor) + " · " + (ROLE_VERB[actorKey(e.actor)] || "working") + "… "));
+      var tm = el("span", "wl-time", mmss(e.ts)); tm.setAttribute("data-since", e.ts);
+      row.appendChild(tm); parent.appendChild(row);
+    } else if (it.kind === "receipt") {
+      var r = el("div", "wire-receipt");
+      r.appendChild(el("span", "rdot"));
+      if (it.file && it.event.task_id) {
+        r.appendChild(el("span", null, actorName(it.event.actor) + " wrote "));
+        var fl = el("button", "wl-file-link", it.file); fl.type = "button";
+        fl.addEventListener("click", function () {
+          var same = state.selectedTask === it.event.task_id;
+          state.selectedTask = it.event.task_id;
+          state.viewingFile = { taskId: it.event.task_id, file: it.file };
+          if (state.wireDrawerOpen) closeWireDrawer();
+          if (same) renderDraftSlot(getTask(it.event.task_id));
+          else { state.sheetSig = null; renderAll(true); }
+        });
+        r.appendChild(fl);
+      } else r.appendChild(el("span", null, it.text));
+      r.appendChild(el("time", "wl-time", hhmm(it.event.ts)));
+      parent.appendChild(r);
+    } else if (it.kind === "receipt-group") {
+      var grpBtn = el("button", "receipt-fold-btn", "◦ " + it.items.length + " receipts ▸"); grpBtn.type = "button";
+      var box = el("div"); box.hidden = true;
+      it.items.forEach(function (sub) { appendFoldedItem(box, sub); });
+      grpBtn.addEventListener("click", function () { box.hidden = !box.hidden; grpBtn.textContent = "◦ " + it.items.length + " receipts " + (box.hidden ? "▸" : "▾"); });
+      parent.appendChild(grpBtn); parent.appendChild(box);
+    }
+  }
+
+  // ---------- Composer & Select-to-quote ----------
+  function startReply(e) {
+    state.replyTo = e;
+    $("replyBanner").hidden = false;
+    $("replyText").textContent = "Replying to " + actorName(e.actor) + ": " + deriveSummaryAndBody(e).summary;
+    $("compTo").value = actorKey(e.actor);
+    if (state.padOpen) closeNotePad();
+    if (window.innerWidth < 1360 || state.focusMode) openWireDrawer();
+    $("compInput").focus();
+  }
+  $("replyCancel").addEventListener("click", function () { state.replyTo = null; $("replyBanner").hidden = true; });
+  $("compTaskClear").addEventListener("click", function () { state.compTaskDetached = true; renderWire(true); });
+  document.querySelectorAll("[data-ckind]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.compKind = btn.getAttribute("data-ckind");
+      document.querySelectorAll("[data-ckind]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    });
+  });
+  $("compTo").addEventListener("change", function () {
+    var val = $("compTo").value;
+    $("compInput").placeholder = val ? ("Message " + actorName(val) + "…") : "Message everyone…";
+  });
+  $("compInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); $("composer").requestSubmit(); } });
+  $("composer").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (state.posting) return;
+    var raw = $("compInput").value.trim(); if (!raw) return;
+    state.posting = true; $("compSend").disabled = true;
+    var firstLine = raw.split("\n")[0].slice(0, 90);
+    var payload = {
+      actor: "author",
+      type: state.replyTo ? "answer" : state.compKind,
+      task_id: (state.selectedTask && !state.compTaskDetached) ? state.selectedTask : null,
+      to: $("compTo").value || null,
+      summary: firstLine,
+      content: raw === firstLine ? "" : raw
+    };
+    if (state.replyTo) payload.meta = { reply_to: state.replyTo.id };
+    postEventApi(payload)
+      .then(function () {
+        $("compInput").value = "";
+        state.replyTo = null; $("replyBanner").hidden = true;
+        showToast(payload.type === "answer" ? "Reply posted on the wire." : "Sent on the wire.");
+        return fetchState();
+      })
+      .catch(function (err) { showToast("Could not send: " + err.message, { err: true }); })
+      .then(function () { state.posting = false; $("compSend").disabled = false; });
+  });
+
+  // Select-to-quote
+  var quotePop = $("quotePop");
+  document.addEventListener("selectionchange", function () {
+    var sel = window.getSelection();
+    var prose = $("draftProse");
+    var activeTa = state.padOpen ? $("notepadTextarea") : $("markNote");
+    if (!sel || sel.isCollapsed || !prose || !activeTa) { quotePop.hidden = true; return; }
+    var text = sel.toString().trim();
+    if (text.length < 3 || !sel.anchorNode || !prose.contains(sel.anchorNode)) { quotePop.hidden = true; return; }
+    var rect = sel.getRangeAt(0).getBoundingClientRect();
+    if (!rect.width && !rect.height) { quotePop.hidden = true; return; }
+    state.pendingQuote = text.replace(/\s+/g, " ");
+    quotePop.style.left = Math.max(90, Math.min(window.innerWidth - 90, rect.left + rect.width / 2)) + "px";
+    quotePop.style.top = Math.max(58, rect.top - 8) + "px";
+    quotePop.hidden = false;
+  });
+  quotePop.addEventListener("mousedown", function (ev) {
+    ev.preventDefault();
+    var ta = state.padOpen ? $("notepadTextarea") : $("markNote");
+    if (!ta || !state.pendingQuote) return;
+    var quoteLine = '> "' + state.pendingQuote + '"\n';
+    var start = ta.selectionStart || ta.value.length;
+    var prefix = (start > 0 && ta.value[start - 1] !== "\n") ? "\n" : "";
+    ta.value = ta.value.slice(0, start) + prefix + quoteLine + ta.value.slice(start);
+    ta.dispatchEvent(new Event("input"));
+    ta.focus();
+    ta.selectionStart = ta.selectionEnd = start + prefix.length + quoteLine.length;
+    quotePop.hidden = true;
+    window.getSelection().removeAllRanges();
+  });
+
+  // ---------- Wire Drawer & Focus Mode ----------
+  function openWireDrawer() {
+    state.wireDrawerOpen = true;
+    $("wireCol").classList.add("open");
+    $("wireBackdrop").classList.add("open");
+    $("wireToggle").setAttribute("aria-expanded", "true");
+  }
+  function closeWireDrawer() {
+    state.wireDrawerOpen = false;
+    $("wireCol").classList.remove("open");
+    $("wireBackdrop").classList.remove("open");
+    $("wireToggle").setAttribute("aria-expanded", "false");
+    if (window.innerWidth < 1360 || state.focusMode) $("wireToggle").focus();
+  }
+  function toggleFocusMode() {
+    state.focusMode = !state.focusMode;
+    document.body.classList.toggle("focus-mode", state.focusMode);
+    if (!state.focusMode && state.wireDrawerOpen && window.innerWidth >= 1360) closeWireDrawer();
+    state.sheetSig = null;
+    renderSheet(false);
+  }
+  $("wireToggle").addEventListener("click", function () { state.wireDrawerOpen ? closeWireDrawer() : openWireDrawer(); });
+  $("wireClose").addEventListener("click", closeWireDrawer);
+  $("wireBackdrop").addEventListener("click", closeWireDrawer);
+
+  document.querySelectorAll("[data-wfilter]").forEach(function (b) {
+    b.addEventListener("click", function () { state.wireFilter = b.getAttribute("data-wfilter"); renderWire(true); });
+  });
+  $("needsPill").addEventListener("click", function () {
+    var first = state.tasks.find(function (t) { return t.state === "needs_you"; });
+    if (first) selectTask(first.id);
+    else {
+      state.wireFilter = "for_you";
+      if (window.innerWidth < 1360 || state.focusMode) openWireDrawer();
+      renderWire(true);
+    }
+  });
+  $("mobileSelect").addEventListener("change", function () { selectTask($("mobileSelect").value); });
+
+  // ---------- Help Dialog (generated from KIND_ICONS) ----------
+  function buildHelp() {
+    var hb = $("helpBody"); hb.textContent = "";
+    hb.appendChild(el("h3", null, "The loop"));
+    var cNm = actorName("coordinator"), rNm = actorName("researcher"), wNm = actorName("writer"), eNm = actorName("editor");
+    hb.appendChild(el("p", null, cNm + " briefs " + rNm + " → " + wNm + " drafts → " + eNm + " reviews. When a task says Needs you, read the proof sheet and mark it: Accept · stet or Send back · dele with a margin note. Run route or ping " + cNm + " after a dele."));
+    hb.appendChild(el("h3", null, "Wire glyphs"));
+    var grid = el("div", "legend-grid");
+    Object.keys(KIND_ICONS).forEach(function (k) {
+      var row = el("div", "legend-row"); row.appendChild(makeKindChip(k)); row.appendChild(el("span", null, KIND_ICONS[k].label));
+      grid.appendChild(row);
+    });
+    hb.appendChild(grid);
+    hb.appendChild(el("h3", null, "States"));
+    [
+      ["Needs you", "attn", "Ready for your mark (or an open question/flag addressed to you)."],
+      ["In progress", "progress", "With " + rNm + ", " + wNm + ", " + eNm + ", or " + cNm + " right now."],
+      ["Sent back", "fail", "You marked dele; waiting on " + cNm + " to route the next round."],
+      ["Done", "pass", "Accepted · stet. Can be reopened from the banner."],
+      ["Archived", "", "Shelved out of the active queue; folder stays on disk."]
+    ].forEach(function (s) {
+      var p = el("p"); p.style.display = "flex"; p.style.alignItems = "center"; p.style.gap = "8px"; p.style.margin = "6px 0";
+      p.appendChild(el("span", "soft-chip sans " + s[1], s[0])); p.appendChild(el("span", null, s[2]));
+      hb.appendChild(p);
+    });
+    hb.appendChild(el("h3", null, "Keyboard shortcuts"));
+    var sc = el("p");
+    [["j / k", "move queue"], ["Enter", "open"], ["f", "focus"], ["d", "diff"], ["n", "side note pad"], ["w", "wire drawer"], ["/", "composer"], ["r", "refresh"], ["?", "help"], ["Esc", "close"]].forEach(function (pair, idx) {
+      if (idx) sc.appendChild(document.createTextNode(" · "));
+      sc.appendChild(el("span", "kbd", pair[0])); sc.appendChild(document.createTextNode(" " + pair[1]));
+    });
+    hb.appendChild(sc);
+  }
+  function openHelp(trigger) {
+    buildHelp();
+    $("helpDialog")._trigger = trigger || document.activeElement;
+    $("helpDialog").showModal();
+    $("helpBody").focus();
+  }
+  function closeHelp() {
+    $("helpDialog").close();
+    var back = $("helpDialog")._trigger;
+    $("helpDialog")._trigger = null;
+    if (back && document.contains(back)) back.focus();
+  }
+  $("helpBtn").addEventListener("click", function () { openHelp($("helpBtn")); });
+  $("helpClose").addEventListener("click", closeHelp);
+  $("helpDialog").addEventListener("click", function (ev) { if (ev.target === $("helpDialog")) closeHelp(); });
+  $("helpDialog").addEventListener("cancel", function (ev) { ev.preventDefault(); closeHelp(); });
+
+  // ---------- Keyboard Shortcuts (§7) ----------
+  document.addEventListener("keydown", function (ev) {
+    var tag = (ev.target && ev.target.tagName || "").toLowerCase();
+    var typing = tag === "textarea" || tag === "input" || tag === "select";
+    if (ev.key === "Escape") {
+      if (!$("themeMenu").hidden) { $("themeMenu").hidden = true; $("themeBtn").focus(); return; }
+      if ($("helpDialog").open) { closeHelp(); return; }
+      if (state.wireDrawerOpen) { closeWireDrawer(); return; }
+      if (state.padOpen) { closeNotePad(); return; }
+      if (state.focusMode) { toggleFocusMode(); return; }
+      return;
+    }
+    if (typing) return;
+    if (ev.key === "f") { ev.preventDefault(); toggleFocusMode(); }
+    else if (ev.key === "n") { ev.preventDefault(); state.padOpen ? closeNotePad() : openNotePad(); }
+    else if (ev.key === "d") { ev.preventDefault(); var t = getTask(state.selectedTask); if (t) { state.diffMode = !state.diffMode; renderDraftSlot(t); } }
+    else if (ev.key === "w" && (window.innerWidth < 1360 || state.focusMode)) { ev.preventDefault(); state.wireDrawerOpen ? closeWireDrawer() : openWireDrawer(); }
+    else if (ev.key === "/") { ev.preventDefault(); if (state.padOpen) closeNotePad(); if (window.innerWidth < 1360 || state.focusMode) openWireDrawer(); $("compInput").focus(); }
+    else if (ev.key === "r") { ev.preventDefault(); fetchState(); }
+    else if (ev.key === "?") { ev.preventDefault(); openHelp(document.activeElement); }
+    else if (ev.key === "j" || ev.key === "k" || ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      if ((ev.key === "ArrowDown" || ev.key === "ArrowUp") && !$("queueCol").contains(document.activeElement)) return;
+      ev.preventDefault();
+      var visible = Array.prototype.slice.call(document.querySelectorAll(".q-btn"));
+      if (!visible.length) return;
+      var cur = visible.findIndex(function (b) { return b.getAttribute("data-task-id") === state.selectedTask; });
+      var down = ev.key === "j" || ev.key === "ArrowDown";
+      var next = down ? Math.min(visible.length - 1, cur + 1) : Math.max(0, cur - 1);
+      selectTask(visible[next].getAttribute("data-task-id"));
+      visible[next].focus();
+    }
+  });
+  document.addEventListener("click", function (ev) {
+    document.querySelectorAll(".overflow-menu").forEach(function (m) { m.hidden = true; });
+    if (!$("themeMenu").hidden && !$("themeMenu").contains(ev.target) && ev.target !== $("themeBtn")) {
+      $("themeMenu").hidden = true;
+      $("themeBtn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // ---------- 4-Theme Picker (Gruvbox Dark, Nordic Dusk, Riso Light, Warm Paper) ----------
+  var currentTheme = "dark";
+  function applyTheme(name) {
+    var def = THEMES.find(function (x) { return x.key === name; }) || THEMES[0];
+    currentTheme = def.key;
+    if (def.key === "dark") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", def.key);
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute("content", def.scheme);
+    var tc = $("themeColor"); if (tc) tc.setAttribute("content", def.color);
+    $("themeBtn").setAttribute("aria-label", "Theme: " + def.name + " (click to switch)");
+    renderThemeMenu();
+  }
+  function renderThemeMenu() {
+    var menu = $("themeMenu"); menu.textContent = "";
+    THEMES.forEach(function (def) {
+      var btn = el("button", "theme-opt");
+      btn.type = "button"; btn.setAttribute("role", "menuitemradio");
+      btn.setAttribute("aria-checked", def.key === currentTheme ? "true" : "false");
+      var sw = el("span", "theme-swatch");
+      sw.style.background = "linear-gradient(135deg, " + def.swatch + " 55%, " + def.dot + " 55%)";
+      btn.appendChild(sw);
+      btn.appendChild(el("span", null, def.name));
+      if (def.key === currentTheme) btn.appendChild(el("span", "t-check", "✓"));
+      btn.addEventListener("click", function () {
+        try { localStorage.setItem("factory-theme", def.key); } catch (e) {}
+        applyTheme(def.key);
+        menu.hidden = true; $("themeBtn").setAttribute("aria-expanded", "false");
+      });
+      menu.appendChild(btn);
+    });
+  }
+  var urlTheme = null, savedTheme = null;
+  try { urlTheme = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+  try { savedTheme = localStorage.getItem("factory-theme"); } catch (e) {}
+  applyTheme(urlTheme || savedTheme || "dark");
+  $("themeBtn").addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    var open = $("themeMenu").hidden;
+    $("themeMenu").hidden = !open;
+    $("themeBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  // Live mm:ss ticker only for running actors
+  setInterval(function () {
+    document.querySelectorAll("[data-since]").forEach(function (n) {
+      var prefix = (n.classList.contains("timer") && n.parentNode && n.parentNode.classList.contains("q-turn")) ? " " : "";
+      n.textContent = prefix + mmss(n.getAttribute("data-since"));
+    });
+  }, 1000);
+
+  function renderAll(resetScroll) {
+    renderMasthead();
+    renderQueue();
+    renderSheet(resetScroll);
+    if (state.padOpen) renderNotePad();
+    renderWire(false);
+  }
+
+  // Boot
+  fetchState().then(function () {
+    setInterval(poll, POLL_MS);
+  });
+})();
+</script>
+</body>
+</html>

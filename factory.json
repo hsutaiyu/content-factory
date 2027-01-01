@@ -1,0 +1,22 @@
+{
+  "desk_name": "The Copy Desk",
+  "port": 8765,
+  "actors": {
+    "author": {
+      "name": "Author",
+      "profile": "constitution/author-profile.md"
+    },
+    "coordinator": {
+      "name": "Nora"
+    },
+    "researcher": {
+      "name": "Vera"
+    },
+    "writer": {
+      "name": "Lyra"
+    },
+    "editor": {
+      "name": "Ada"
+    }
+  }
+}

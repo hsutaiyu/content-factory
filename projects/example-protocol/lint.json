@@ -1,0 +1,24 @@
+{
+  "label": "Meridian",
+  "retired_names": [
+    "Project Lattice",
+    {
+      "pattern": "\\bLattice\\b",
+      "label": "Lattice (retired codename)",
+      "ignore_case": false
+    }
+  ],
+  "banned_phrases": [
+    "infinitely scalable",
+    "zero-cost storage",
+    "state rent"
+  ],
+  "warn_patterns": [
+    {
+      "pattern": "\\btrustless\\b",
+      "message": "avoid bare 'trustless' ({count}x); name the exact verification assumption instead",
+      "ignore_case": true
+    }
+  ],
+  "note_patterns": []
+}
