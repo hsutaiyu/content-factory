@@ -36,6 +36,7 @@ Content Factory coordinates specialized AI agents for research, drafting, and ed
 | **The Copy Desk** | Gives you a keyboard-first proofreading console with formatted word diffs, highlight-to-quote margin notes, four themes, and one-click `stet` (accept) or `dele` (send back) sign-off. |
 | **Mechanical anti-slop guardrails** | Catches word caps, marketing clichés, em dashes, curly quotes, and project-specific banned terms automatically so the editor LLM focuses on facts, logic, and craft. |
 | **Two-tier taste loop** | Feeds your Copy Desk margin notes into future drafts within that project scope, and promotes lasting rules into `decisions/editorial-decisions.md`. |
+| **Learns from your editorial calls** | Compounds your judgment over time so you stop repeating the same style, framing, or terminology corrections across future briefs, drafts, and reviews. |
 | **Scoped project isolation** | Keeps glossaries, principles, lint rules, and settled rulings isolated per publication so rules from one project never bleed into another. |
 | **Bounded revision routing** | Classifies review issues between researcher and writer and caps automatic revisions at one round before returning control to you. |
 | **Harness-agnostic workflow** | Works inside Claude Code, Codex, Antigravity, Hermes, Cursor, or any agent harness without vendor lock-in. |
