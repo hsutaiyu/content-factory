@@ -1,29 +1,35 @@
-# Running Content Factory with Any Agent Harness
+# Agent Harness Integration Guide
 
-Content Factory’s Python scripts are completely independent of any specific LLM vendor or IDE. `execute_specialist.py prepare` writes a self-contained prompt file (`tasks/<id>/runs/<role>.prompt.md`), any agent or CLI writes the requested artifact file, and `execute_specialist.py record` validates, lints, and logs the handoff.
+This guide is for the user’s primary coding agent (or anyone inspecting the plumbing) during Stage 2 of [AGENTS.md](../AGENTS.md).
 
-## Universal four-step loop
+Content Factory’s Python scripts are completely independent of any specific LLM vendor or IDE. Your agent acts as the editorial coordinator (**Nora**, or the user’s chosen name), calls `scripts/execute_specialist.py prepare` to generate a self-contained prompt file (`tasks/<id>/runs/<role>.prompt.md`), dispatches an isolated specialist run to write the target artifact, inspects the artifact directly, and calls `scripts/execute_specialist.py record` to validate, lint, and post to the Copy Desk wire.
+
+The user never types any of the commands below; the orchestrating agent executes them behind the scenes.
+
+## Universal four-step specialist loop
 
 ```bash
 # 1. Prepare a scoped prompt (returns prompt_abs_path and output_abs_path as JSON)
 python3 scripts/execute_specialist.py prepare --role writer --task-id t003-my-post
 
-# 2. Run your agent on tasks/t003-my-post/runs/writer.prompt.md
+# 2. Dispatch an isolated specialist on tasks/t003-my-post/runs/writer.prompt.md
 
-# 3. Inspect tasks/t003-my-post/draft-v1.md yourself
+# 3. Inspect tasks/t003-my-post/draft-v1.md directly
 
 # 4. Validate, lint, and post to the Copy Desk wire
 python3 scripts/execute_specialist.py record --role writer --task-id t003-my-post \
-  --note "Draft v1 ready for Ada"
+  --note "Draft v1 ready for Ada" --wire-text "<specialist reply>"
 ```
 
 Pass files from another repository (source code, specs, existing docs) directly on `prepare` with repeatable `--context /abs/path/to/file` or `--input /abs/path/to/file` flags.
 
 ---
 
-## Recipe 1: Claude Code CLI (`claude`)
+## Claude Code
 
-Run each specialist cleanly in non-interactive print mode from the repository root:
+**Wire the orchestrator:** Link or copy `.agents/skills/content-factory/SKILL.md` into the user’s Claude Code skills directory (or project `.claude/skills/content-factory/SKILL.md`) so Claude acts as coordinator across sessions and remembers the absolute path to this repository.
+
+**Dispatch specialists:** Inside interactive sessions, configure role-scoped subagents (`.claude/agents/`) or dispatch headless non-interactive specialist runs from the repository root:
 
 ```bash
 TASK=t003-my-post
@@ -44,11 +50,13 @@ REPLY=$(claude -p "Read $PROMPT and execute it exactly." --permission-mode accep
 python3 scripts/execute_specialist.py record --role editor --task-id "$TASK" --wire-text "$REPLY"
 ```
 
-Inside interactive Claude Code sessions, you can also load `.agents/skills/content-factory/SKILL.md` (or add a thin `.claude/agents/` wrapper) so Claude acts as **Nora** and dispatches Vera, Lyra, and Ada as isolated subagents.
-
 ---
 
-## Recipe 2: OpenAI Codex CLI (`codex exec`)
+## OpenAI Codex
+
+**Wire the orchestrator:** Codex automatically discovers `AGENTS.md` at the repository root and skills under `.agents/skills/`. To invoke Content Factory from other repositories, link `.agents/skills/content-factory/` into the user’s global Codex skills directory with the absolute path to this repository noted.
+
+**Dispatch specialists:** Run each specialist in an ephemeral isolated process via `codex exec`:
 
 ```bash
 TASK=t003-my-post
@@ -60,28 +68,48 @@ python3 scripts/execute_specialist.py record --role writer --task-id "$TASK" --w
 
 ---
 
-## Recipe 3: Antigravity (or subagent-capable IDEs)
+## Antigravity
 
-Load `.agents/skills/content-factory/SKILL.md`. Register three role-scoped subagents once per session (`content-researcher` with web/MCP/subagent tools enabled, plus lean `content-writer` and `content-editor` subagents with write tools only) so specialists never inherit coordinator persona clutter. Your main session plays **Nora**, runs `prepare`, invokes the specialist on `prompt_abs_path`, reads the produced file, and runs `record`.
+**Wire the orchestrator:** Link `.agents/skills/content-factory/SKILL.md` into the user’s Antigravity skills directory (for example `~/.gemini/config/skills/content-factory/SKILL.md`) so the coordinator works from any workspace.
+
+**Dispatch specialists:** Define three role-scoped subagents once per session so specialists never inherit coordinator conversation history:
+- `content-researcher` (**Vera**): enable web/research, MCP, and subagent tools plus write access.
+- `content-writer` (**Lyra**): enable write tools only (clean prose context).
+- `content-editor` (**Ada**): enable write tools only (independent review context).
+
+The main session plays coordinator, runs `prepare`, invokes the matching subagent on `prompt_abs_path`, reads the produced file, and runs `record`.
 
 ---
 
-## Recipe 4: Cursor, Windsurf, or manual browser LLMs
+## Hermes
 
-1. Run `python3 scripts/execute_specialist.py prepare --role writer --task-id <id>` in the terminal.
-2. Point your IDE chat (or paste the generated `tasks/<id>/runs/writer.prompt.md`) at your preferred model and save its output to `tasks/<id>/draft-v1.md`.
-3. Run `python3 scripts/execute_specialist.py record --role writer --task-id <id>`.
-4. Open `http://127.0.0.1:8765` to review diffs, Ada’s review sheet, and record your `stet` or `dele` mark.
+**Wire the orchestrator:** Register `.agents/skills/content-factory/SKILL.md` in Hermes’s skills directory and record this repository’s absolute path in Hermes’s persistent instructions/memory so the agent acts as coordinator from any working directory.
+
+**Dispatch specialists:** Use Hermes’s isolated subagent/delegation tool (or headless CLI runner) to execute each `prompt_abs_path` in a clean context window with no parent chat history: give the researcher web/search capabilities and keep writer and editor scoped to local file tools, then inspect the output file and call `record`.
+
+---
+
+## Cursor, Windsurf, and other harnesses
+
+**Wire the orchestrator:** Point your harness rules or skills configuration at `AGENTS.md` and `.agents/skills/content-factory/SKILL.md`.
+
+**Dispatch specialists:** If the harness supports isolated subagents or background tasks, dispatch each `prompt_abs_path` to a fresh specialist session. In single-session environments without subagents, the agent executes `prepare`, reads `prompt_abs_path` strictly as that role without mixing prior chatter, writes the target artifact, verifies it, and runs `record`.
+
+---
 
 ## Handling revision rounds (`revise` or `dele`)
 
-Whenever Ada returns `revise` or you mark `dele` on the Copy Desk:
+Whenever Ada returns `revise` or the user marks `dele` on **The Copy Desk**:
 
 ```bash
 python3 scripts/execute_specialist.py route --task-id "$TASK" --post
 ```
 
 Inspect the returned JSON (or `tasks/<id>/runs/revision-plan.md`):
-- If `researcher_issues > 0`, run `prepare --role researcher --round 2` → agent → `record` first.
-- Then run `prepare --role writer --round 2` → agent → `record`, followed by `prepare --role editor --round 2` → agent → `record`.
-- Hand the task back to yourself on the Copy Desk (`factory_events.py append --actor coordinator --type handoff --task-id "$TASK" --to author --summary "On your desk: ..."`).
+- If `researcher_issues > 0`, run `prepare --role researcher --round 2` → isolated specialist → inspect → `record` first.
+- Run `prepare --role writer --round 2` → isolated specialist → inspect → `record`, then `prepare --role editor --round 2` → isolated specialist → inspect → `record`.
+- Hand the task back to the user on The Copy Desk:
+  ```bash
+  python3 scripts/factory_events.py append --actor coordinator --type handoff \
+    --task-id "$TASK" --to author --summary "On your desk: <title> (R<N>, Ada <verdict>)"
+  ```

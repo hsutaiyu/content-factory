@@ -2,10 +2,8 @@
 
 Writing samples capture the surface of your prose (sentence length, structure, vocabulary), but they rarely explain *why* you make specific editorial decisions. This interview extracts the judgment layer: your taste, quality bar, trade-off instincts, and review boundaries.
 
-**How to use this file:**
-1. Answer at your own pace directly underneath each prompt (rough, candid notes work better than polished answers; skip any question that does not apply).
-2. Drop 3–10 representative writing samples into `corpus/`.
-3. Ask your coding agent or editorial coordinator (`Nora`) to synthesize your answers and `corpus/` samples into a tailored `constitution/writing-voice.md` and `constitution/author-profile.md` (see [docs/voice-calibration.md](../docs/voice-calibration.md)).
+**How this file is used:**
+During setup, your agent walks you through these questions conversationally in short batches (one Part at a time) and saves your candid answers directly underneath each prompt, alongside 3 to 10 writing samples in `corpus/`. You can also edit this file directly whenever you want, then ask your agent to refresh `constitution/writing-voice.md` (see [docs/voice-calibration.md](../docs/voice-calibration.md)).
 
 ---
 

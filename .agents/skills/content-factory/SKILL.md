@@ -1,17 +1,19 @@
 ---
 name: content-factory
 description: >-
-  Run content or research tasks through Content Factory (Nora/Vera/Lyra/Ada) —
-  drafting or revising essays, blogs, developer docs, microcopy, social copy,
-  RFCs, or standalone research, managing revision rounds and Copy Desk marks
-  (stet/dele), scaffolding isolated project packs, and exporting approved files.
+  Set up and run content or research work through Content Factory (Nora/Vera/Lyra/Ada)
+  — onboarding a new user from AGENTS.md, drafting or revising essays, blogs, developer
+  docs, microcopy, social copy, RFCs, or standalone research, managing revision rounds
+  and Copy Desk marks (stet/dele), scaffolding isolated project packs, and exporting
+  approved files.
 ---
 
 # Content Factory Operator Skill
 
-Operate the flat five-person editorial desk (**Author**, **Nora** / `coordinator`, **Vera** / `researcher`, **Lyra** / `writer`, **Ada** / `editor`) directly from this repository (or point at its scripts from any other project repository).
+Operate the flat five-person editorial desk (**Author**, **Nora** / `coordinator`, **Vera** / `researcher`, **Lyra** / `writer`, **Ada** / `editor`) directly from this repository (or point at its scripts from any other project repository). The user never runs shell commands; you translate their plain-English requests and Copy Desk marks into the scripts below.
 
-- **Config:** `factory.json` (author/coordinator names, Copy Desk port, author profile path)
+- **Onboarding brief:** `AGENTS.md` (follow this full 7-stage sequence if `constitution/author-profile.md` does not exist yet or the user asks to set up or recalibrate Content Factory)
+- **Config:** `factory.json` (author/coordinator/specialist names, Copy Desk port, author profile path)
 - **Live Copy Desk:** `python3 scripts/factory_server.py` (default `http://127.0.0.1:8765`)
 - **Scripts:**
   - Adapter: `python3 scripts/execute_specialist.py`
@@ -19,6 +21,23 @@ Operate the flat five-person editorial desk (**Author**, **Nora** / `coordinator
   - Linter: `python3 scripts/factory_lint.py`
 
 Canonical workflow specs live in `workflows/` (`orchestration.md`, `research.md`, `writing.md`, `editorial-review.md`).
+
+## 0. First-time setup and customization
+
+If the user is setting up Content Factory for the first time, follow `AGENTS.md` in order (verify runtime + start Copy Desk → wire orchestrator skill and specialist runners → `init` → gather `corpus/` samples + `constitution/author-profile.md` → run `constitution/voice-interview.md` conversationally in batches → synthesize `constitution/writing-voice.md` → optional project pack).
+
+Customization commands (run by you on the user’s behalf):
+
+```bash
+# Update desk name, author/coordinator names, and scaffold author-profile.md
+python3 scripts/execute_specialist.py init --author "<Name>" --coordinator "<Coordinator>" [--port <port>]
+
+# Scaffold an isolated project pack (principles.md, glossary.md, lint.json)
+python3 scripts/execute_specialist.py init-project <slug> --label "<Display Name>"
+
+# Promote a reusable editorial ruling into decisions/editorial-decisions.md
+python3 scripts/execute_specialist.py learn --scope <universal|project:slug> --ruling "<rule>" --source "<source>"
+```
 
 ## 1. Triage and intake
 
@@ -41,7 +60,7 @@ target:                # optional absolute path to sync after Author marks stet
 ---
 ```
 
-File Nora’s intake handoff on the wire:
+File the coordinator’s intake handoff on the wire:
 
 ```bash
 python3 scripts/factory_events.py append \
@@ -51,7 +70,7 @@ python3 scripts/factory_events.py append \
 
 ## 2. Prepare → Run specialist → Read → Record
 
-`prepare` returns JSON containing `prompt_abs_path` and `output_abs_path`. Pass `prompt_abs_path` to your specialist subagent or CLI runner (see `docs/harnesses.md`), inspect the produced file yourself, and then run `record`:
+`prepare` returns JSON containing `prompt_abs_path` and `output_abs_path`. Pass `prompt_abs_path` to your isolated specialist subagent or CLI runner (see `docs/harnesses.md`), inspect the produced file yourself, and then run `record`:
 
 ```bash
 # 1. Vera (when triaged for research)
@@ -85,4 +104,4 @@ python3 scripts/execute_specialist.py record --role editor --task-id <id> \
   ```
 - **Ada `revise`:** Run at most **one** automatic revision round (`route --task-id <id> --post` → Vera only if `needs_research: true` → Lyra → Ada), then hand to the Author.
 - **Author `stet` (`accept`):** Done. If `target:` is set in `brief.md`, run `python3 scripts/execute_specialist.py export --task-id <id>`.
-- **Author `dele` (`iterate`):** Acknowledge on the wire, run `route --task-id <id> --source author --post`, execute the routed round, and hand back to the Author. Distill reusable rules via `execute_specialist.py learn`.
+- **Author `dele` (`iterate`):** Acknowledge on the wire, run `route --task-id <id> --source author --post`, execute the routed round, and hand back to the Author. Propose promoting reusable preferences via `execute_specialist.py learn`.

@@ -1,15 +1,53 @@
-# Content Factory
+<div align="center">
+  <img alt="Content Factory" src="docs/assets/header.svg" width="398" height="76">
 
-[![CI](https://github.com/hsutaiyu/content-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/hsutaiyu/content-factory/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+  <p>
+    <a href="https://github.com/hsutaiyu/content-factory/actions/workflows/ci.yml"><img src="https://github.com/hsutaiyu/content-factory/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  </p>
+</div>
 
-Content Factory is a filesystem-backed, harness-agnostic editorial operating system that coordinates specialized research, writing, and editing agents across essays, developer documentation, technical explainers, microcopy, and standalone research. Built purely on Python 3.9+ standard library and a local web proofreading console (**The Copy Desk**), it replaces one-shot prompt chains with explicit files, deterministic anti-slop linting, scoped project isolation, and human-in-the-loop editorial sign-off (`stet` and `dele`).
+---
+
+Content Factory coordinates specialized AI agents for research, drafting, and editing across essays, docs, explainers, and microcopy. Agents exchange files on disk while you review diffs and sign off from **The Copy Desk**.
 
 ![The Copy Desk proofreading console showing word-level diffs, Ada’s review sheet, and the live wire](docs/assets/copy-desk-gruvbox.png)
 
-## Try the Copy Desk in 30 seconds (no API keys required)
+## Under the hood
 
-Clone the repository and start the local server to inspect the seeded demo tasks right away:
+- **Zero-dependency Python 3.9+ runtime:** Runs entirely on the standard library; no third-party packages or databases required.
+- **File-based agent contract:** `scripts/execute_specialist.py` assembles scoped prompts from YAML frontmatter and turns inputs over 12 KB into file pointers so any agent harness can execute each step.
+- **Deterministic pre-flight lint:** `scripts/factory_lint.py` checks word caps, banned phrases, and project rules mechanically before the editor agent starts.
+- **Append-only wire and local UI:** Every handoff lands in `events.jsonl` and streams to **The Copy Desk** (`dashboard/index.html` on `127.0.0.1:8765`).
+
+## Features
+
+- **Specialized five-role peer desk:** Splits work across **Author** (you), **Nora** (`coordinator`), **Vera** (`researcher`), **Lyra** (`writer`), and **Ada** (`editor`) so research, drafting, and critique never compete in one context window.
+- **The Copy Desk:** Gives you a keyboard-first proofreading console with formatted word diffs, highlight-to-quote margin notes, four editorial themes, and one-click `stet` (accept) or `dele` (send back) sign-off.
+- **Mechanical anti-slop guardrails:** Catches word caps, marketing clichés, em dashes, curly quotes, and project-specific banned terms automatically so the editor LLM focuses on facts, logic, and craft.
+- **Two-tier taste loop:** Feeds your Copy Desk margin notes into future drafts within that project scope, and promotes lasting rules into `decisions/editorial-decisions.md`.
+- **Scoped project isolation:** Keeps glossaries, principles, lint rules, and settled rulings isolated per publication so rules from one project never bleed into another.
+- **Bounded revision routing:** Classifies review issues between researcher and writer and caps automatic revisions at one round before returning control to you.
+- **Harness-agnostic workflow:** Works inside Claude Code, Codex, Antigravity, Hermes, Cursor, or any agent harness without vendor lock-in.
+
+## Quick start
+
+You never need to run commands yourself. You work in two places: chatting with your coding agent and reviewing proofs on **The Copy Desk**.
+
+Paste this into **Claude Code**, **Codex**, **Antigravity**, **Hermes**, **Cursor**, or your preferred agent harness:
+
+```text
+Clone https://github.com/hsutaiyu/content-factory and follow AGENTS.md to set up Content Factory for me.
+```
+
+Your agent reads [AGENTS.md](AGENTS.md) and handles the full sequence with you in conversation:
+
+1. Verifies Python 3.9+, starts **The Copy Desk** (`http://127.0.0.1:8765`) with two seeded demo tasks so you can try diffs, margin notes, and `stet` / `dele` immediately.
+2. Connects itself as your orchestrator inside your harness so future sessions know how to run the desk and dispatch isolated specialist runs.
+3. Walks you through naming your desk, adding writing samples, running the voice interview, and optionally setting up your first isolated project pack.
+
+<details>
+<summary>Preview The Copy Desk locally without an agent</summary>
 
 ```bash
 git clone https://github.com/hsutaiyu/content-factory.git
@@ -17,120 +55,78 @@ cd content-factory
 python3 scripts/factory_server.py
 ```
 
-Open `http://127.0.0.1:8765`. On first boot, the server seeds `events.jsonl` from `tasks/demo-wire.jsonl` and loads two complete example tasks: a finished essay (`t001-local-first-sync`) and an active round-2 technical explainer (`t002-state-expiry-explainer`) waiting for your mark. Toggle the formatted word diff (`d`), highlight any passage in the draft to quote it into a margin note, inspect Ada’s structured review sheet, open the wire (`w`), switch among four editorial themes, or mark `stet` / `dele`.
+Open `http://127.0.0.1:8765` to inspect the two seeded example tasks (`t001-local-first-sync` and `t002-state-expiry-explainer`).
+
+</details>
 
 ## Why I built it this way
 
-Single-prompt drafting falls apart on real technical content for three predictable reasons: research, writing, and criticism compete inside one context window; huge reference files blow up token budgets; and every style correction disappears the moment a chat session closes.
+Single-prompt drafting breaks down on technical writing for three reasons: research, drafting, and criticism compete inside one context window; large source files crowd out instructions; and style corrections vanish the moment a chat closes. Moving the desk onto explicit files, deterministic linting, and an append-only event log makes every decision inspectable and persistent across sessions.
 
-Content Factory splits those responsibilities cleanly onto disk:
+I use a personal version of Content Factory daily, customized and tweaked for my own writing voice, research workflows, and active projects. This repository is the clean, decoupled open-source release extracted from that setup so your agent can configure your own voice, project rules, and harness without starting from scratch.
 
-- **Flat five-person peer desk:** **Author** (you), **Nora** (`coordinator`), **Vera** (`researcher`), **Lyra** (`writer`), and **Ada** (`editor`). Specialists share an append-only event wire (`events.jsonl`) and pass files rather than bloated chat transcripts. Vera investigates primary sources independently, Lyra writes *as* the author following your voice constitution, and Ada reviews without rewriting prose.
-- **Zero-dependency Python runtime:** `scripts/execute_specialist.py` handles YAML frontmatter scoping, automatic path-pointer budgeting for inputs larger than 12 KB, revision routing (at most one automatic revision round before handing back to you), and target-file export after `stet`.
-- **Deterministic pre-flight linting:** `scripts/factory_lint.py` checks word caps, banned marketing clichés, em dashes, and curly quotes mechanically before Ada starts, then layers declarative project rules from `projects/<slug>/lint.json` (retired codenames, banned phrases, pattern warnings). Simply put, Python catches mechanical drift deterministically so the editor LLM spends its budget on accuracy, argument, and craft.
-- **Two-tier taste loop:** Every substantive `dele` or `stet` margin note you leave on the Copy Desk flows automatically into future drafts within that project scope, while reusable rules distill into `decisions/editorial-decisions.md` via `execute_specialist.py learn`.
-- **Strict project isolation:** Tag any brief with `project: <slug>` (or `project: none`) so project glossaries, lint rules, and editorial rulings never bleed from one publication into another.
+## Customizing Content Factory
+
+The repository ships with a starter analytical voice in `constitution/writing-voice.md` so everything runs out of the box. Everything below happens in conversation with your agent; no manual config edits or CLI commands are needed:
+
+- **Rename the desk and actors:** Tell your agent your byline name, preferred coordinator or specialist names, and Copy Desk port; it updates `factory.json` and scaffolds `constitution/author-profile.md`.
+- **Calibrate your writing voice:** Point your agent at 3 to 10 writing samples (files, links, or pasted text) and answer its batched interview questions from [constitution/voice-interview.md](constitution/voice-interview.md). Your agent synthesizes `constitution/writing-voice.md` and can run an optional blind taste test to sharpen framing and rhythm. See [docs/voice-calibration.md](docs/voice-calibration.md).
+- **Add isolated project packs:** Tell your agent you want a separate pack for a publication, product, or codebase. It creates `projects/<slug>/{principles.md, glossary.md, lint.json}` and scopes future briefs, lint checks, and editorial rulings to that project automatically.
 
 ![The Copy Desk in Warm Paper archival light theme](docs/assets/copy-desk-paper.png)
 
-## Make the desk yours in two minutes
+## Copy Desk shortcuts
 
-The repository ships with a clean, first-principles analytical starter voice in `constitution/writing-voice.md` so everything works immediately. Personalizing it for your own byline takes two steps:
-
-### 1. Set your desk and actor names
-
-```bash
-python3 scripts/execute_specialist.py init --author "Jane Doe" --coordinator "Nora"
-```
-
-This updates `factory.json` and creates `constitution/author-profile.md` from `constitution/author-profile.example.md`. Both the Python prompts and the Copy Desk web UI pick up your configured names automatically.
-
-### 2. Calibrate your own writing voice
-
-Writing samples capture sentence rhythm, while editorial judgment lives in the trade-offs you refuse to make. Content Factory supports a two-step calibration workflow:
-
-1. Drop 3–10 samples of your own writing into `corpus/`.
-2. Answer the structured prompts in [constitution/voice-interview.md](constitution/voice-interview.md).
-3. Ask your coding agent to synthesize both into a tailored `constitution/writing-voice.md` and `constitution/author-profile.md` (optional blind taste test included).
-
-See [docs/voice-calibration.md](docs/voice-calibration.md) for the exact calibration prompt and workflow.
-
-### 3. Add isolated project packs (optional)
-
-```bash
-python3 scripts/execute_specialist.py init-project acme-docs --label "Acme Docs"
-```
-
-This scaffolds `projects/acme-docs/{principles.md, glossary.md, lint.json}`. Set `project: acme-docs` in any task’s `brief.md` frontmatter and both `prepare` and `factory_lint.py` load that pack automatically.
-
-## Harness-agnostic execution
-
-Content Factory does not lock you into one AI vendor or IDE. Every specialist step follows the same portable filesystem contract:
-
-```text
-1. prepare   -> writes tasks/<id>/runs/<role>[-roundN].prompt.md
-2. agent     -> Claude Code, Codex CLI, Cursor, Antigravity, or any LLM reads the prompt and writes the artifact
-3. record    -> validates artifact, runs pre-flight lint, posts structured handoff to events.jsonl
-4. route     -> classifies Ada's findings (researcher vs. writer) or your Copy Desk `dele` notes
-5. Copy Desk -> read proof sheet, inspect word diff, mark `stet` (done) or `dele` (revise)
-6. export    -> sync approved file to `target:` in brief.md after `stet`
-```
-
-See [docs/harnesses.md](docs/harnesses.md) for copy-paste recipes using **Claude Code**, **Codex CLI**, **Cursor**, **Antigravity**, or a manual CLI loop, and [docs/architecture.md](docs/architecture.md) for the full state machine and file layout.
-
-## Copy Desk shortcuts and themes
-
-The Copy Desk ships with four distraction-free editorial themes (**Gruvbox Dark**, **Nordic Dusk**, **Riso Light**, **Warm Paper**) and keyboard-first proofreading navigation:
+Four editorial themes (**Gruvbox Dark**, **Nordic Dusk**, **Riso Light**, **Warm Paper**) with keyboard-first navigation:
 
 | Key | Action |
 | --- | --- |
 | `j` / `k` | Move down or up the task queue |
 | `d` | Toggle formatted word-level diff against the previous draft |
 | `n` | Open or close the side margin note pad |
-| `w` | Toggle the Wire drawer (narrow viewports or focus mode) |
+| `w` | Toggle the Wire drawer |
 | `f` | Toggle distraction-free focus mode |
-| `/` | Jump straight to the Wire composer |
+| `/` | Focus the Wire composer |
 | `?` | Open the glyph legend and shortcut dialog |
 
-## Repository layout
+## Guides and reference
+
+- [AGENTS.md](AGENTS.md): Full setup sequence and operating brief read by your agent.
+- [docs/harnesses.md](docs/harnesses.md): Orchestrator and specialist wiring across Claude Code, Codex, Antigravity, Hermes, and Cursor.
+- [docs/voice-calibration.md](docs/voice-calibration.md): How your agent calibrates your voice, interview, and blind taste test.
+- [docs/architecture.md](docs/architecture.md): System diagram, design trade-offs, and task state machine.
+
+<details>
+<summary>Repository layout</summary>
 
 ```text
 content-factory/
+├── AGENTS.md                         # End-to-end setup and operating brief for your agent
 ├── factory.json                      # Desk name, HTTP port, actor display names, profile path
 ├── constitution/
-│   ├── writing-voice.md              # Starter analytical voice constitution (replace with yours)
-│   ├── author-profile.example.md     # Background template copied by `init`
-│   └── voice-interview.md            # Sanitized 25-question voice and taste calibration interview
-├── corpus/                           # Drop your own writing samples here for voice calibration
+│   ├── writing-voice.md              # Starter analytical voice constitution (replaced during setup)
+│   ├── author-profile.example.md     # Background template copied during setup
+│   └── voice-interview.md            # 25-question voice and taste interview run by your agent
+├── corpus/                           # Your writing samples for voice calibration (gitignored)
 ├── decisions/
 │   └── editorial-decisions.md        # Scoped settled rulings table (`universal` & `project:<slug>`)
 ├── projects/
 │   └── example-protocol/             # Fictional Meridian pack (principles, glossary, lint.json)
-├── workflows/
-│   ├── orchestration.md              # Nora coordination spec, frontmatter schema, wire grammar
-│   ├── research.md                   # Vera primary-source research spec and depth tiers
-│   ├── writing.md                    # Lyra drafting spec across content types
-│   └── editorial-review.md           # Ada verification spec and JSON review schema
+├── workflows/                        # Role specs: orchestration, research, writing, editorial-review
 ├── scripts/
 │   ├── factory_config.py             # Shared stdlib factory.json loader and actor normalizer
-│   ├── execute_specialist.py         # CLI: init, init-project, prepare, record, route, lint, learn, export
+│   ├── execute_specialist.py         # Adapter: init, init-project, prepare, record, route, lint, learn, export
 │   ├── factory_lint.py               # Deterministic universal + declarative project linter
 │   ├── factory_events.py             # Flock-safe append-only JSONL event log
 │   └── factory_server.py             # Zero-dependency Copy Desk HTTP server (127.0.0.1:8765)
 ├── dashboard/                        # Single-file Copy Desk UI (4 themes, word diff, margin notes)
 ├── tasks/                            # Seeded demo tasks + demo-wire.jsonl
 ├── tests/                            # Zero-dependency Python unittest suite
-├── docs/                             # Architecture, harness recipes, voice calibration guide
-└── .agents/skills/content-factory/   # Ready-to-use operator skill for agent harnesses
+├── docs/                             # Harness wiring, voice calibration, architecture
+└── .agents/skills/content-factory/   # Operator skill installed into your agent harness
 ```
 
-## Running the test suite
-
-Zero third-party packages are required:
-
-```bash
-python3 -m unittest discover -s tests -v
-```
+</details>
 
 ## License
 
