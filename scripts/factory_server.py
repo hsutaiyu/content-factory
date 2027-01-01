@@ -319,7 +319,7 @@ def parse_review_info(task_dir: Path, draft_mtime: float) -> tuple[dict | None, 
 
 
 def infer_stage(task_dir: Path, decision: dict | None, events: list[dict] | None = None) -> str:
-    _, latest_draft = _latest_versioned(task_dir, "draft", ".md")
+    draft_ver, latest_draft = _latest_versioned(task_dir, "draft", ".md")
     _, latest_memo = _latest_versioned(task_dir, "research-memo", ".md")
     review_path = task_dir / "editorial-review.json"
 
@@ -329,23 +329,30 @@ def infer_stage(task_dir: Path, decision: dict | None, events: list[dict] | None
     decision_mtime = decision.get("mtime", 0.0) if decision else 0.0
 
     # Git checkouts touch sibling files within milliseconds in alphabetical order;
-    # fall back to the newest event timestamp on the wire when mtimes tie within 2s.
+    # use the wire timeline + accepted round number when mtimes are out of order.
     latest_dec_ev = 0.0
+    latest_dec_round = 0
     latest_work_ev = 0.0
     for evt in (events or []):
         if evt.get("task_id") != task_dir.name:
             continue
         ets = parse_iso_ts(evt.get("ts"))
         if evt.get("type") == "decision":
-            latest_dec_ev = max(latest_dec_ev, ets)
+            if ets >= latest_dec_ev:
+                latest_dec_ev = ets
+                meta = evt.get("meta") if isinstance(evt.get("meta"), dict) else {}
+                try:
+                    latest_dec_round = int(meta.get("round") or 0)
+                except (TypeError, ValueError):
+                    latest_dec_round = 0
         elif evt.get("type") in ("handoff", "artifact") and actor_key(evt.get("actor")) in ("researcher", "writer", "editor"):
             latest_work_ev = max(latest_work_ev, ets)
 
     dec_is_newest = (
         decision_mtime >= draft_mtime and decision_mtime >= review_mtime and decision_mtime >= memo_mtime
     ) or (
-        latest_dec_ev > 0.0 and latest_dec_ev >= latest_work_ev
-        and abs(decision_mtime - max(draft_mtime, review_mtime, memo_mtime)) <= 2.0
+        latest_dec_ev > 0.0 and latest_dec_ev >= latest_work_ev and draft_ver <= max(latest_dec_round, draft_ver)
+        and (latest_dec_round == 0 or draft_ver <= latest_dec_round)
     )
 
     if decision and decision.get("verdict") == "accept" and dec_is_newest:
