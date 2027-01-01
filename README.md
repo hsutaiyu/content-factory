@@ -5,6 +5,14 @@
     <a href="https://github.com/hsutaiyu/content-factory/actions/workflows/ci.yml"><img src="https://github.com/hsutaiyu/content-factory/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   </p>
+
+  <p>
+    <a href="#quick-start">Quick Start</a> ·
+    <a href="AGENTS.md">Agent Brief</a> ·
+    <a href="docs/harnesses.md">Harnesses</a> ·
+    <a href="docs/voice-calibration.md">Voice Calibration</a> ·
+    <a href="docs/architecture.md">Architecture</a>
+  </p>
 </div>
 
 ---
@@ -22,13 +30,15 @@ Content Factory coordinates specialized AI agents for research, drafting, and ed
 
 ## Features
 
-- **Specialized five-role peer desk:** Splits work across **Author** (you), **Nora** (`coordinator`), **Vera** (`researcher`), **Lyra** (`writer`), and **Ada** (`editor`) so research, drafting, and critique never compete in one context window.
-- **The Copy Desk:** Gives you a keyboard-first proofreading console with formatted word diffs, highlight-to-quote margin notes, four editorial themes, and one-click `stet` (accept) or `dele` (send back) sign-off.
-- **Mechanical anti-slop guardrails:** Catches word caps, marketing clichés, em dashes, curly quotes, and project-specific banned terms automatically so the editor LLM focuses on facts, logic, and craft.
-- **Two-tier taste loop:** Feeds your Copy Desk margin notes into future drafts within that project scope, and promotes lasting rules into `decisions/editorial-decisions.md`.
-- **Scoped project isolation:** Keeps glossaries, principles, lint rules, and settled rulings isolated per publication so rules from one project never bleed into another.
-- **Bounded revision routing:** Classifies review issues between researcher and writer and caps automatic revisions at one round before returning control to you.
-- **Harness-agnostic workflow:** Works inside Claude Code, Codex, Antigravity, Hermes, Cursor, or any agent harness without vendor lock-in.
+| Feature | Why it helps |
+| --- | --- |
+| **Five-role peer desk** | Splits work across **Author** (you), **Nora** (`coordinator`), **Vera** (`researcher`), **Lyra** (`writer`), and **Ada** (`editor`) so research, drafting, and critique never compete in one context window. |
+| **The Copy Desk** | Gives you a keyboard-first proofreading console with formatted word diffs, highlight-to-quote margin notes, four themes, and one-click `stet` (accept) or `dele` (send back) sign-off. |
+| **Mechanical anti-slop guardrails** | Catches word caps, marketing clichés, em dashes, curly quotes, and project-specific banned terms automatically so the editor LLM focuses on facts, logic, and craft. |
+| **Two-tier taste loop** | Feeds your Copy Desk margin notes into future drafts within that project scope, and promotes lasting rules into `decisions/editorial-decisions.md`. |
+| **Scoped project isolation** | Keeps glossaries, principles, lint rules, and settled rulings isolated per publication so rules from one project never bleed into another. |
+| **Bounded revision routing** | Classifies review issues between researcher and writer and caps automatic revisions at one round before returning control to you. |
+| **Harness-agnostic workflow** | Works inside Claude Code, Codex, Antigravity, Hermes, Cursor, or any agent harness without vendor lock-in. |
 
 ## Quick start
 
@@ -45,6 +55,15 @@ Your agent reads [AGENTS.md](AGENTS.md) and handles the full sequence with you i
 1. Verifies Python 3.9+, starts **The Copy Desk** (`http://127.0.0.1:8765`) with two seeded demo tasks so you can try diffs, margin notes, and `stet` / `dele` immediately.
 2. Connects itself as your orchestrator inside your harness so future sessions know how to run the desk and dispatch isolated specialist runs.
 3. Walks you through naming your desk, adding writing samples, running the voice interview, and optionally setting up your first isolated project pack.
+
+### Two surfaces, zero CLI
+
+| What you want to do | Where you do it |
+| --- | --- |
+| Set up, rename the desk, calibrate voice, or add a project pack | Chat with your agent |
+| Start a new essay, doc, explainer, microcopy, or research brief | Chat with your agent |
+| Read proofs, compare word diffs, quote passages into margin notes, and mark `stet` / `dele` | **The Copy Desk** (`http://127.0.0.1:8765`) |
+| Run revisions after a `dele` or export an accepted file to another repo | Chat with your agent |
 
 <details>
 <summary>Preview The Copy Desk locally without an agent</summary>
@@ -91,10 +110,12 @@ Four editorial themes (**Gruvbox Dark**, **Nordic Dusk**, **Riso Light**, **Warm
 
 ## Guides and reference
 
-- [AGENTS.md](AGENTS.md): Full setup sequence and operating brief read by your agent.
-- [docs/harnesses.md](docs/harnesses.md): Orchestrator and specialist wiring across Claude Code, Codex, Antigravity, Hermes, and Cursor.
-- [docs/voice-calibration.md](docs/voice-calibration.md): How your agent calibrates your voice, interview, and blind taste test.
-- [docs/architecture.md](docs/architecture.md): System diagram, design trade-offs, and task state machine.
+| Guide | What’s inside |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Full 7-stage setup sequence and day-to-day operating brief read by your agent |
+| [docs/harnesses.md](docs/harnesses.md) | Orchestrator and specialist wiring across Claude Code, Codex, Antigravity, Hermes, and Cursor |
+| [docs/voice-calibration.md](docs/voice-calibration.md) | How your agent runs sample intake, the voice interview, and the optional blind taste test |
+| [docs/architecture.md](docs/architecture.md) | System diagram, design trade-offs, and task state machine |
 
 <details>
 <summary>Repository layout</summary>
